@@ -1,0 +1,34 @@
+feature,area,priority,original,clone,notes
+Acceso con servidor/usuario/contraseña,auth,must,yes,yes,player_api.php con validación de respuesta
+Aviso de cuenta caducada,auth,should,yes,yes,chip rojo cuando status != Active
+Varios perfiles guardados,datos,must,yes,yes,tabla sources + lista lateral
+Selección de grupos al guardar,datos,must,yes,yes,checkboxes TV / Películas / Series
+Selección de categorías al guardar,datos,must,yes,yes,selector con Todas / Ninguna por grupo
+Selección de categorías en una lista existente,datos,must,yes,yes,modal Categorías + Aplicar y actualizar
+Selección memorizada,datos,should,n/a,yes,se guarda en sources.selection y se reutiliza al actualizar
+Orden de categorías en el M3U,export,should,no,yes,flechas ▲ ▼ y arrastre con el ratón (cerca del borde la lista se desplaza sola); sources.selection guarda el orden y el M3U agrupa así
+Cambiar idioma de la interfaz,ui,should,no,yes,botones ES / EN / FR / AR; preferencia en localStorage
+Interfaz en árabe RTL,ui,should,no,yes,dir=rtl en <html> y estilos de tabla/selector ajustados
+Tema oscuro y claro,ui,should,no,yes,botón en la cabecera; variables CSS por tema y preferencia en localStorage (o la del sistema si no hay)
+Categorías de TV en vivo,tv,must,yes,yes,get_live_categories con recuento
+Lista de canales en vivo,tv,must,yes,yes,get_live_streams + URL de stream
+Búsqueda de contenido,busqueda,should,yes,yes,por nombre / EPG ID / stream ID
+Filtro por categoría,busqueda,should,yes,yes,select con contadores por grupo
+Pestañas por grupo,datos,should,yes,yes,TV / Películas / Series
+Añadir grupos a una lista existente,datos,must,n/a,yes,checkboxes de la cabecera + Actualizar
+Re-sincronizar,datos,must,yes,yes,solo los grupos marcados
+Categorías de películas,peliculas,must,yes,yes,get_vod_categories
+Catálogo de películas,peliculas,must,yes,yes,get_vod_streams + URL /movie/
+Categorías de series,series,must,yes,yes,get_series_categories
+Catálogo de series,series,must,yes,yes,get_series; sin episodios
+Episodios de series,series,could,yes,no,get_series_info por serie: cientos de peticiones
+Exportar M3U,export,must,yes,yes,TV y películas con tvg-id / tvg-logo / group-title
+Exportar JSON,export,should,n/a,yes,agrupado por tipo
+Renombrar canales,datos,should,no,yes,✎ en la tabla; custom_name sobrevive a Actualizar
+Renombrar categorías,datos,should,no,yes,botón ✎ Nombres; se usa en M3U (group-title) y filtros
+Copiar URL de un título,datos,could,no,yes,portapapeles (TV y películas)
+Reproductor de vídeo,playback,could,yes,no,fuera del corte
+Guía EPG,epg,could,yes,no,get_simple_data_table; no pedido
+Favoritos,favoritos,could,yes,no,
+Portal MAG / Stalker,mag,skip,yes,no,otro protocolo distinto a Xtreme Codes
+VPN integrada,red,skip,yes,no,no relacionado con el catálogo

@@ -1,0 +1,14 @@
+{
+  "name": "lista-xtreme-codes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guarda la lista de canales de un portal Xtreme Codes (IPTV Smarters Pro) en SQLite y la exporta a M3U/JSON.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "mock": "node test/mock-portal.mjs"
+  }
+}

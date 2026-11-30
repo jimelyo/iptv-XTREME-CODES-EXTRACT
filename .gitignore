@@ -1,0 +1,14 @@
+# Datos locales (la BD guarda credenciales del portal en claro)
+data/
+
+# Dependencias
+node_modules/
+
+# APK de referencia analizado
+*.apk
+
+# Metadatos de Freebuff
+.freebuff/
+
+# Registros y temporales
+*.log

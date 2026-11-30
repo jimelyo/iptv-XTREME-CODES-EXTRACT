@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista Xtreme Codes</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      // Tema antes del primer pintado para que no parpadee al recargar.
+      try {
+        const stored = localStorage.getItem('iptv-theme');
+        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark' ? stored : light ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-icon">
+          <rect x="2" y="4" width="20" height="13" rx="2.5" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+        <div>
+          <h1>Lista Xtreme Codes</h1>
+          <p data-i18n="tagline">Descarga y guarda el contenido de tu portal IPTV</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="theme-toggle" id="btn-theme" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.4 6.4 0 0 0 10.2 10.2z" />
+          </svg>
+        </button>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" title="Español">ES</button>
+          <button type="button" data-lang="en" title="English">EN</button>
+          <button type="button" data-lang="fr" title="Français">FR</button>
+          <button type="button" data-lang="ar" title="العربية">AR</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card">
+          <h2 data-i18n="form.title">Conectar portal</h2>
+          <form id="conn-form" autocomplete="off">
+            <label>
+              <span data-i18n="form.name">Nombre de la lista (opcional)</span>
+              <input
+                id="f-name"
+                type="text"
+                data-i18n-ph="form.namePh"
+                placeholder="Mi proveedor"
+                maxlength="60"
+              />
+            </label>
+            <label>
+              <span data-i18n="form.url">URL del portal</span>
+              <input id="f-url" type="text" placeholder="http://servidor:8080" required />
+            </label>
+            <label>
+              <span data-i18n="form.user">Usuario</span>
+              <input id="f-user" type="text" required />
+            </label>
+            <label>
+              <span data-i18n="form.pass">Contraseña</span>
+              <input id="f-pass" type="password" required />
+            </label>
+
+            <fieldset class="kinds">
+              <legend data-i18n="form.kinds">Qué quieres guardar</legend>
+              <label class="kind">
+                <input type="checkbox" id="k-live" value="live" checked />
+                <span data-i18n="kind.live">TV en directo</span>
+                <small id="k-live-count"></small>
+              </label>
+              <label class="kind">
+                <input type="checkbox" id="k-movie" value="movie" />
+                <span data-i18n="kind.movie">Películas</span>
+                <small id="k-movie-count"></small>
+              </label>
+              <label class="kind">
+                <input type="checkbox" id="k-series" value="series" />
+                <span data-i18n="kind.series">Series</span>
+                <small id="k-series-count"></small>
+              </label>
+            </fieldset>
+
+            <div class="cat-block">
+              <div class="cat-head">
+                <span data-i18n="form.categories">Categorías</span>
+                <button type="button" class="linklike" id="btn-load-cats" data-i18n="form.choose">
+                  Elegir
+                </button>
+              </div>
+              <div id="form-cats" class="cat-groups" hidden></div>
+              <p class="hint" id="cat-order-hint" hidden data-i18n="form.orderHint">
+                Usa ▲ ▼ o arrastra con el ratón; el M3U se guarda en ese orden.
+              </p>
+              <p class="hint" id="cat-summary" data-i18n="form.catsAll">
+                Se guardarán todas las categorías.
+              </p>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="btn ghost" id="btn-test" data-i18n="form.test">
+                Probar
+              </button>
+              <button type="submit" class="btn primary" id="btn-save" data-i18n="form.save">
+                Guardar
+              </button>
+            </div>
+          </form>
+          <div id="test-result" class="test-result" hidden></div>
+        </section>
+
+        <section class="card lists">
+          <h2 data-i18n="lists.title">Listas guardadas</h2>
+          <ul id="source-list" class="source-list"></ul>
+          <p class="hint" id="lists-empty" data-i18n="lists.empty">
+            Todavía no hay listas guardadas.
+          </p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div id="empty-state" class="empty-state">
+          <h2 data-i18n="empty.title">Guarda el contenido de tu portal</h2>
+          <p data-i18n-html="empty.body">
+            Conecta con los mismos datos que usas en la sección
+            <strong>XTREME CODES</strong>: servidor, usuario y contraseña. Elige si quieres
+            guardar <strong>TV en directo</strong>, <strong>Películas</strong> o
+            <strong>Series</strong>, y la app consulta <code>player_api.php</code> y lo guarda
+            en tu equipo.
+          </p>
+          <ul class="steps">
+            <li><span>1</span><p data-i18n="empty.step1">Introduce la URL del portal y tus credenciales.</p></li>
+            <li><span>2</span><p data-i18n="empty.step2">Marca los grupos que quieres guardar.</p></li>
+            <li><span>3</span><p data-i18n="empty.step3">Busca, filtra y exporta cuando quieras.</p></li>
+          </ul>
+        </div>
+
+        <div id="channel-panel" hidden>
+          <div class="card source-head">
+            <div class="source-title">
+              <h2 id="s-name"></h2>
+              <p id="s-host" class="muted"></p>
+            </div>
+            <div class="chips" id="s-chips"></div>
+            <div class="kinds-inline" id="s-kinds" aria-label="Grupos de esta lista"></div>
+            <div class="source-actions">
+              <button class="btn ghost" id="btn-cats" data-i18n="btn.categories">
+                Categorías
+              </button>
+              <button class="btn ghost" id="btn-sync" data-i18n="btn.sync">Actualizar</button>
+              <a class="btn ghost" id="btn-m3u" href="#">M3U</a>
+              <a class="btn ghost" id="btn-json" href="#">JSON</a>
+              <button class="btn danger" id="btn-delete" data-i18n="btn.delete">Eliminar</button>
+            </div>
+          </div>
+
+          <div class="tabs" id="tabs" role="tablist"></div>
+
+          <div class="card toolbar">
+            <input id="f-search" type="search" data-i18n-ph="search.ph" placeholder="Buscar por nombre o ID…" />
+            <select id="f-category"></select>
+            <button class="btn ghost" id="btn-cat-names" type="button" data-i18n="btn.names">
+              ✎ Nombres
+            </button>
+            <span class="muted" id="s-count"></span>
+          </div>
+
+          <div class="card table-wrap">
+            <table>
+              <thead id="table-head">
+                <tr>
+                  <th class="col-num">#</th>
+                  <th>Título</th>
+                  <th>Categoría</th>
+                  <th class="col-detail">Detalle</th>
+                  <th class="col-url">Stream</th>
+                </tr>
+              </thead>
+              <tbody id="channel-rows"></tbody>
+            </table>
+            <p class="hint" id="rows-empty" hidden>Nada coincide con la búsqueda.</p>
+          </div>
+
+          <div class="pager">
+            <button class="btn ghost" id="btn-prev" data-i18n="pager.prev">Anterior</button>
+            <span class="muted" id="page-info"></span>
+            <button class="btn ghost" id="btn-next" data-i18n="pager.next">Siguiente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="cat-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title" data-i18n="modal.cats.title">Categorías a guardar</h2>
+        <p class="hint" data-i18n="modal.cats.hint">
+          Solo se descargará lo marcado. Las categorías que desmarques se quitan de esta lista.
+          Usa ▲ ▼ o arrastra con el ratón para cambiar el orden: el M3U se exporta en ese orden.
+        </p>
+        <div id="modal-cats" class="cat-groups"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="modal-cancel" type="button" data-i18n="modal.cats.cancel">
+            Cancelar
+          </button>
+          <button class="btn primary" id="modal-apply" type="button" data-i18n="modal.cats.apply">
+            Aplicar y actualizar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="cat-names-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cat-names-title">
+        <h2 id="cat-names-title" data-i18n="modal.names.title">Nombres de categorías</h2>
+        <p class="hint" id="cat-names-hint">
+          Cambia cómo se llaman las categorías en la lista y en el M3U. Para quitar un nombre
+          editado, escribe el original.
+        </p>
+        <div id="cat-names-list" class="name-list"></div>
+        <div class="modal-actions">
+          <button class="btn ghost" id="cat-names-cancel" type="button" data-i18n="modal.names.close">
+            Cerrar
+          </button>
+          <button class="btn primary" id="cat-names-save" type="button" data-i18n="modal.names.save">
+            Guardar nombres
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
