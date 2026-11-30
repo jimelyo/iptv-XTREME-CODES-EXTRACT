@@ -28,6 +28,22 @@ nombres editados y exportación a M3U/JSON. Todo local: nada sale de tu equipo.
 - Exporta **M3U** (con `tvg-id`, `tvg-logo` y `group-title`) y **JSON** agrupado por tipo.
 - Interfaz en **español, inglés, francés y árabe** (RTL) y **tema oscuro / claro**.
 
+### Capturas
+
+<img src="docs/conexion.png" alt="Conexión con el portal" width="760">
+
+*Conexión: URL, usuario y contraseña, los grupos que quieres guardar y, al pulsar **Probar**, el
+estado de la cuenta, su caducidad y las conexiones en uso.*
+
+<img src="docs/categorias.png" alt="Selector de categorías" width="760">
+
+*Selector de categorías: marca solo lo que quieres descargar, ordena con ▲ ▼ o arrastrando y el M3U
+se exporta en ese orden.*
+
+<img src="docs/exportacion.png" alt="Exportación M3U y JSON" width="760">
+
+*Exportación: con la lista guardada, **M3U** y **JSON** descargan el catálogo completo.*
+
 ### Descargar e instalar (Windows 10/11)
 
 | Instalador | Arquitectura | Cuándo usarlo |
@@ -134,6 +150,22 @@ edited names and M3U/JSON export. Everything is local: nothing leaves your compu
 - Exports **M3U** (`tvg-id`, `tvg-logo`, `group-title`) and **JSON** grouped by type.
 - UI in **Spanish, English, French and Arabic** (RTL) with a **dark / light theme**.
 
+### Screenshots
+
+<img src="docs/conexion.png" alt="Connecting to the portal" width="760">
+
+*Connection: portal URL, username and password, the groups to save and, after pressing **Test**, the
+account status, its expiry date and the connections in use.*
+
+<img src="docs/categorias.png" alt="Category picker" width="760">
+
+*Category picker: tick only what you want to download, reorder with ▲ ▼ or by dragging, and the M3U
+is exported in that order.*
+
+<img src="docs/exportacion.png" alt="M3U and JSON export" width="760">
+
+*Export: once the list is saved, **M3U** and **JSON** download the whole catalogue.*
+
 ### Download and install (Windows 10/11)
 
 | Installer | Architecture | When to use it |
@@ -237,6 +269,22 @@ catégories, noms modifiés et export M3U/JSON. Tout reste en local : rien ne qu
 - Recherche par nom / EPG / ID, filtre par catégorie et pagination de 100 en 100.
 - Exporte **M3U** (`tvg-id`, `tvg-logo`, `group-title`) et **JSON** groupé par type.
 - Interface en **espagnol, anglais, français et arabe** (RTL) avec **thème sombre / clair**.
+
+### Captures
+
+<img src="docs/conexion.png" alt="Connexion au portail" width="760">
+
+*Connexion : URL du portail, utilisateur et mot de passe, les groupes à enregistrer et, après
+**Tester**, l'état du compte, son expiration et les connexions utilisées.*
+
+<img src="docs/categorias.png" alt="Sélecteur de catégories" width="760">
+
+*Sélecteur de catégories : cochez seulement ce que vous voulez télécharger, réordonnez avec ▲ ▼ ou
+par glisser-déposer ; le M3U est exporté dans cet ordre.*
+
+<img src="docs/exportacion.png" alt="Export M3U et JSON" width="760">
+
+*Export : une fois la liste enregistrée, **M3U** et **JSON** téléchargent tout le catalogue.*
 
 ### Télécharger et installer (Windows 10/11)
 
@@ -347,6 +395,22 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 - تصدير **M3U** (مع `tvg-id` و`tvg-logo` و`group-title`) و**JSON** مجمّعًا حسب النوع.
 - واجهة بـ**الإسبانية والإنجليزية والفرنسية والعربية** (من اليمين إلى اليسار) مع **وضع داكن
   وفاتح**.
+
+### لقطات الشاشة
+
+<img src="docs/conexion.png" alt="الاتصال بالبوابة" width="760">
+
+*الاتصال: عنوان البوابة واسم المستخدم وكلمة المرور، والمجموعات التي تريد حفظها، وعند الضغط على
+**اختبار** تظهر حالة الحساب وتاريخ انتهائه والاتصالات المستخدمة.*
+
+<img src="docs/categorias.png" alt="منتقي الفئات" width="760">
+
+*منتقي الفئات: علّم ما تريد تنزيله فقط، وأعد الترتيب بالأسهم ▲ ▼ أو بالسحب، ويُصدَّر M3U بذلك
+الترتيب.*
+
+<img src="docs/exportacion.png" alt="تصدير M3U وJSON" width="760">
+
+*التصدير: بعد حفظ القائمة ينزّل **M3U** و**JSON** الفهرس كاملًا.*
 
 ### التنزيل والتثبيت (Windows 10/11)
 
