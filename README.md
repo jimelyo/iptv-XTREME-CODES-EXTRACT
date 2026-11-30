@@ -6,12 +6,16 @@ Guarda en tu equipo los grupos, categorías y canales de un portal **Xtreme Code
 **Idiomas / Languages / Langues / اللغات:**
 [Español](#español) · [English](#english) · [Français](#français) · [العربية](#العربية)
 
-Descargas: [última versión](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest)
-(instaladores `.exe` y `.msi` para Windows x64 y ARM64).
+**Última versión: 1.0.1** ·
+[Descargas](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest) ·
+[Cambios](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases)
 
 ---
 
 ## Español
+
+Guarda catálogos de un portal Xtreme Codes en tu PC, con selección y orden de categorías,
+nombres editados y exportación a M3U/JSON. Todo local: nada sale de tu equipo.
 
 ### Qué hace
 
@@ -24,27 +28,49 @@ Descargas: [última versión](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRA
 - Exporta **M3U** (con `tvg-id`, `tvg-logo` y `group-title`) y **JSON** agrupado por tipo.
 - Interfaz en **español, inglés, francés y árabe** (RTL) y **tema oscuro / claro**.
 
-### Descargar e instalar (Windows)
+### Descargar e instalar (Windows 10/11)
 
 | Instalador | Arquitectura | Cuándo usarlo |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | PC normal con Windows de 64 bits |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Instalación por directiva o con `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Igual, en equipos ARM |
+| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | PC normal con Windows de 64 bits |
+| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
+| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Instalación por directiva o con `msiexec /i` |
+| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Igual, en equipos ARM |
 
 - Se instala **solo para tu usuario** en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, sin
-  pedir administrador, con accesos en el menú Inicio y en el escritorio.
-- Al abrirlo arranca el servidor local y abre <http://127.0.0.1:7788> en el navegador. Cerrar la
-  ventana negra (consola) detiene la app.
+  pedir administrador, con accesos en el menú Inicio y en el escritorio. Incluye Node.js 24.22.3:
+  **no hace falta tener Node instalado**.
+- Al abrirlo arranca el servidor local y abre <http://127.0.0.1:7788> en el navegador. La ventana
+  negra (consola) es la app: si la cierras, se detiene.
 - Los datos quedan en `app\data\iptv.db` dentro de esa carpeta.
-- Si el **puerto 7788** está ocupado usa el siguiente libre (7789, 7790…) y, si ya hay otra ventana de
-  la app abierta, la reutiliza en vez de fallar. Los errores de arranque se guardan en
-  `app\data\app-error.log`.
-- Los instaladores **no están firmados digitalmente**: SmartScreen puede avisar («Más información
-  → Ejecutar de todas formas») y, en equipos con **Smart App Control** activado, Windows puede
-  bloquearlos. En ese caso instala desde el `.msi` o ejecuta la app desde el código.
-- Comprueba la descarga con `SHA256SUMS.txt`, publicado junto a cada instalador.
+- Comprueba la descarga con [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
+
+### Cómo se usa
+
+1. **Probar** — rellena URL del portal, usuario y contraseña, y pulsa **Probar** para ver estado,
+   caducidad y conexiones de la cuenta.
+2. **Elegir grupos** — en «Qué quieres guardar» marca TV en directo, Películas, Series o varias.
+3. **Elegir categorías** — pulsa **Elegir** y deja solo las que quieras (**Todas** / **Ninguna**).
+   Reordénalas con ▲ ▼ o arrastrando; si arrastras cerca del borde, la lista se desplaza sola.
+4. **Guardar** — descarga solo lo marcado y lo guarda en la base local.
+5. **Explorar** — pestañas TV / Películas / Series, buscador, filtro por categoría y paginado.
+6. **Cambiar categorías** — el botón **Categorías** de la cabecera reabre el selector con lo que ya
+   tienes guardado.
+7. **Renombrar** — ✎ en cada canal o **✎ Nombres** para las categorías; se conserva al **Actualizar**.
+8. **Actualizar** — vuelve a descargar los grupos marcados sin perder los nombres editados.
+9. **Exportar** — **M3U** o **JSON** con la lista completa.
+10. **Idioma y tema** — botones ES / EN / FR / AR y sol/luna en la cabecera.
+
+### Solución de problemas
+
+- **Se abre una ventana y se cierra**: normalmente el puerto 7788 estaba ocupado. Desde la 1.0.1 la
+  app usa el siguiente puerto libre (7789, 7790…) y, si ya hay otra ventana abierta, la reutiliza.
+  Si aun así falla, el error queda en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
+  EXTRACT\app\data\app-error.log`.
+- **Windows lo bloquea o SmartScreen avisa**: los instaladores no están firmados. En equipos con
+  **Smart App Control** activado puede bloquear el `.exe`; instala entonces desde el `.msi`.
+- **No se abre el navegador**: entra a mano en la dirección que muestra la consola.
+- **Mi lista no aparece**: cada instalación guarda su propia base en `app\data\iptv.db`.
 
 ### Desde el código
 
@@ -64,7 +90,7 @@ las series se guardan como catálogo, sin episodios.
 ### Probar sin un portal real
 
 ```bash
-npm run mock     # portal falso en http://127.0.0.1:7799 (usuario demo / demo)
+npm run mock                 # portal falso en http://127.0.0.1:7799 (usuario demo / demo)
 node test/order-check.mjs    # orden de categorías y M3U
 node test/rename-check.mjs   # nombres editados
 ```
@@ -89,6 +115,9 @@ sincronizar y para construir las URLs de reproducción: no compartas `data\iptv.
 
 ## English
 
+Stores the catalogue of an Xtreme Codes portal on your PC, with category selection and ordering,
+edited names and M3U/JSON export. Everything is local: nothing leaves your computer.
+
 ### What it does
 
 - Signs in against `player_api.php` and reports account status, expiry, connections and formats.
@@ -100,25 +129,48 @@ sincronizar y para construir las URLs de reproducción: no compartas `data\iptv.
 - Exports **M3U** (`tvg-id`, `tvg-logo`, `group-title`) and **JSON** grouped by type.
 - UI in **Spanish, English, French and Arabic** (RTL) with a **dark / light theme**.
 
-### Download and install (Windows)
+### Download and install (Windows 10/11)
 
 | Installer | Architecture | When to use it |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | Regular 64-bit Windows PC |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Managed installs or `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Same, on ARM devices |
+| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | Regular 64-bit Windows PC |
+| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
+| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Managed installs or `msiexec /i` |
+| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Same, on ARM devices |
 
 - Installs **for the current user only** in `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, with
-  no admin prompt, plus Start Menu and desktop shortcuts.
-- Launching it starts the local server and opens <http://127.0.0.1:7788>. Closing the console window
-  stops the app.
+  no admin prompt, plus Start Menu and desktop shortcuts. It bundles Node.js 24.22.3, so **Node is
+  not required**.
+- Launching it starts the local server and opens <http://127.0.0.1:7788>. The black console window
+  *is* the app: closing it stops everything.
 - Your data lives in `app\data\iptv.db` inside that folder.
-- If **port 7788** is taken it uses the next free one (7789, 7790…) and reuses an already running
-  window instead of failing. Startup errors are written to `app\data\app-error.log`.
-- The installers are **not code-signed**: SmartScreen may warn you (More info → Run anyway) and
-  Windows **Smart App Control** can block them. Use the `.msi`, or run from source, in that case.
-- Check your download against `SHA256SUMS.txt`, published with every installer.
+- Check your download against
+  [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
+
+### How to use it
+
+1. **Test** — fill in portal URL, username and password, press **Test** to see status, expiry and
+   connections.
+2. **Pick groups** — under “What to save” tick Live TV, Movies, Series or several.
+3. **Pick categories** — press **Choose** and keep only what you want (**All** / **None**). Reorder
+   with ▲ ▼ or by dragging; near the edge the list scrolls by itself.
+4. **Save** — it downloads only what is ticked and stores it locally.
+5. **Browse** — TV / Movies / Series tabs, search box, category filter and paging.
+6. **Change categories** — the **Categories** button reopens the picker with what you already have.
+7. **Rename** — ✎ on each channel, or **✎ Names** for categories; names survive **Refresh**.
+8. **Refresh** — re-downloads the ticked groups without losing edited names.
+9. **Export** — **M3U** or **JSON** with the whole list.
+10. **Language and theme** — ES / EN / FR / AR buttons and sun/moon in the header.
+
+### Troubleshooting
+
+- **A window opens and closes**: usually port 7788 was busy. Since 1.0.1 the app takes the next free
+  port (7789, 7790…) and reuses an already running window. If it still fails, the error is written to
+  `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT\app\data\app-error.log`.
+- **Windows blocks it or SmartScreen warns**: the installers are not code-signed. On machines with
+  **Smart App Control** the `.exe` may be blocked — use the `.msi` instead.
+- **The browser does not open**: go to the address printed in the console.
+- **My list is missing**: every install keeps its own database in `app\data\iptv.db`.
 
 ### From source
 
@@ -137,7 +189,7 @@ are stored as a catalogue, without episodes.
 ### Test without a real portal
 
 ```bash
-npm run mock     # fake portal at http://127.0.0.1:7799 (user demo / demo)
+npm run mock                 # fake portal at http://127.0.0.1:7799 (user demo / demo)
 node test/order-check.mjs    # category order and M3U
 node test/rename-check.mjs   # edited names
 ```
@@ -162,6 +214,9 @@ to re-sync and to build playback URLs — do not share `data\iptv.db`.
 
 ## Français
 
+Enregistre le catalogue d'un portail Xtreme Codes sur votre PC, avec sélection et ordre des
+catégories, noms modifiés et export M3U/JSON. Tout reste en local : rien ne quitte votre machine.
+
 ### Ce qu'elle fait
 
 - Se connecte à `player_api.php` et affiche l'état du compte, l'expiration, les connexions et les
@@ -174,27 +229,50 @@ to re-sync and to build playback URLs — do not share `data\iptv.db`.
 - Exporte **M3U** (`tvg-id`, `tvg-logo`, `group-title`) et **JSON** groupé par type.
 - Interface en **espagnol, anglais, français et arabe** (RTL) avec **thème sombre / clair**.
 
-### Télécharger et installer (Windows)
+### Télécharger et installer (Windows 10/11)
 
 | Programme d'installation | Architecture | Quand l'utiliser |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | PC Windows 64 bits classique |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Déploiement géré ou `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Idem, sur appareils ARM |
+| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | PC Windows 64 bits classique |
+| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
+| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Déploiement géré ou `msiexec /i` |
+| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Idem, sur appareils ARM |
 
 - Installation **pour l'utilisateur courant** dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
   EXTRACT`, sans droits d'administrateur, avec raccourcis dans le menu Démarrer et sur le bureau.
-- Au lancement, le serveur local démarre et ouvre <http://127.0.0.1:7788>. Fermer la fenêtre noire
-  (console) arrête l'application.
+  Node.js 24.22.3 est inclus : **Node n'est pas nécessaire**.
+- Au lancement, le serveur local démarre et ouvre <http://127.0.0.1:7788>. La fenêtre noire (console)
+  *est* l'application : la fermer arrête tout.
 - Les données restent dans `app\data\iptv.db` dans ce dossier.
-- Si le **port 7788** est occupé, l'application utilise le suivant (7789, 7790…) et réutilise une
-  fenêtre déjà ouverte au lieu d'échouer. Les erreurs de démarrage vont dans
-  `app\data\app-error.log`.
-- Les installateurs **ne sont pas signés** : SmartScreen peut avertir (Informations complémentaires
-  → Exécuter quand même) et **Smart App Control** peut les bloquer. Dans ce cas, utilisez le `.msi`
-  ou lancez l'application depuis les sources.
-- Vérifiez le téléchargement avec `SHA256SUMS.txt`, publié avec chaque installateur.
+- Vérifiez le téléchargement avec
+  [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
+
+### Comment l'utiliser
+
+1. **Tester** — saisissez l'URL du portail, l'utilisateur et le mot de passe, puis **Tester** pour
+   voir l'état, l'expiration et les connexions.
+2. **Choisir les groupes** — cochez TV en direct, Films, Séries ou plusieurs.
+3. **Choisir les catégories** — **Choisir**, puis gardez seulement celles voulues (**Toutes** /
+   **Aucune**). Réordonnez avec ▲ ▼ ou par glisser-déposer ; près du bord la liste défile seule.
+4. **Enregistrer** — télécharge uniquement ce qui est coché et le stocke en local.
+5. **Explorer** — onglets TV / Films / Séries, recherche, filtre par catégorie et pagination.
+6. **Changer les catégories** — le bouton **Catégories** rouvre le sélecteur avec l'existant.
+7. **Renommer** — ✎ sur chaque chaîne ou **✎ Noms** pour les catégories ; conservés après
+   **Actualiser**.
+8. **Actualiser** — retélécharge les groupes cochés sans perdre les noms modifiés.
+9. **Exporter** — **M3U** ou **JSON** avec la liste complète.
+10. **Langue et thème** — boutons ES / EN / FR / AR et soleil/lune dans l'en-tête.
+
+### Dépannage
+
+- **Une fenêtre s'ouvre et se ferme** : le port 7788 était généralement occupé. Depuis la 1.0.1
+  l'application prend le port libre suivant (7789, 7790…) et réutilise une fenêtre déjà ouverte. Si
+  cela échoue encore, l'erreur est écrite dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
+  EXTRACT\app\data\app-error.log`.
+- **Windows le bloque ou SmartScreen avertit** : les installateurs ne sont pas signés. Avec **Smart
+  App Control**, le `.exe` peut être bloqué — utilisez alors le `.msi`.
+- **Le navigateur ne s'ouvre pas** : ouvrez l'adresse affichée dans la console.
+- **Ma liste n'apparaît pas** : chaque installation garde sa propre base dans `app\data\iptv.db`.
 
 ### Depuis les sources
 
@@ -214,7 +292,7 @@ sans épisodes.
 ### Tester sans portail réel
 
 ```bash
-npm run mock     # portail fictif sur http://127.0.0.1:7799 (demo / demo)
+npm run mock                 # portail fictif sur http://127.0.0.1:7799 (demo / demo)
 node test/order-check.mjs    # ordre des catégories et M3U
 node test/rename-check.mjs   # noms modifiés
 ```
@@ -241,6 +319,9 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 
 ## العربية
 
+تحفظ فهرس بوابة Xtreme Codes على جهازك، مع اختيار الفئات وترتيبها، وإعادة تسمية القنوات، والتصدير
+إلى M3U أو JSON. كل شيء محلي: لا يخرج أي شيء من جهازك.
+
 ### ما الذي تفعله
 
 - تتصل بـ `player_api.php` وتعرض حالة الحساب وتاريخ الانتهاء وعدد الاتصالات والصيغ المتاحة.
@@ -254,25 +335,49 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 - واجهة بـ**الإسبانية والإنجليزية والفرنسية والعربية** (من اليمين إلى اليسار) مع **وضع داكن
   وفاتح**.
 
-### التنزيل والتثبيت (Windows)
+### التنزيل والتثبيت (Windows 10/11)
 
 | المثبِّت | المعمارية | متى تستخدمه |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | حاسوب Windows عادي 64 بت |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | تثبيت مُدار أو عبر `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | المثل على أجهزة ARM |
+| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | حاسوب Windows عادي 64 بت |
+| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
+| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | تثبيت مُدار أو عبر `msiexec /i` |
+| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | المثل على أجهزة ARM |
 
 - التثبيت **للمستخدم الحالي فقط** في `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT` دون
-  صلاحيات المدير، مع اختصارات في قائمة ابدأ وعلى سطح المكتب.
-- عند التشغيل يبدأ الخادم المحلي ويُفتح <http://127.0.0.1:7788> في المتصفح. إغلاق نافذة الطرفية
-  (السوداء) يوقف التطبيق.
+  صلاحيات المدير، مع اختصارات في قائمة ابدأ وعلى سطح المكتب. يتضمن Node.js 24.22.3، فلا حاجة إلى
+  تثبيت Node.
+- عند التشغيل يبدأ الخادم المحلي ويُفتح <http://127.0.0.1:7788> في المتصفح. نافذة الطرفية السوداء
+  هي التطبيق: إغلاقها يوقفه.
 - تُحفظ البيانات في `app\data\iptv.db` داخل ذلك المجلد.
-- إذا كان **المنفذ 7788** مشغولًا تستخدم التطبيق المنفذ التالي (7789، 7790…) وتعيد استخدام نافذة
-  مفتوحة بدلًا من الفشل، وتُكتب أخطاء التشغيل في `app\data\app-error.log`.
-- المثبِّتات **غير موقّعة رقميًا**: قد يحذّر SmartScreen (مزيد من المعلومات ← التشغيل رغم ذلك)، وقد
-  يمنعها **Smart App Control**. في هذه الحالة استخدم ملف `.msi` أو شغّل التطبيق من المصدر.
-- تحقّق من التنزيل عبر `SHA256SUMS.txt` المنشور مع كل مثبِّت.
+- تحقّق من التنزيل عبر
+  [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
+
+### كيف تستخدمها
+
+1. **اختبار** — أدخل عنوان البوابة واسم المستخدم وكلمة المرور ثم اضغط **اختبار** لعرض الحالة
+   وتاريخ الانتهاء والاتصالات.
+2. **اختيار المجموعات** — في «ما تريد حفظه» علّم البث المباشر أو الأفلام أو المسلسلات.
+3. **اختيار الفئات** — اضغط **اختيار** وأبقِ ما تريد فقط (**الكل** / **لا شيء**). أعد الترتيب
+   بالأسهم ▲ ▼ أو بالسحب؛ وعند الاقتراب من الحافة تتحرك القائمة تلقائيًا.
+4. **حفظ** — ينزّل ما تم تعليمه فقط ويحفظه محليًا.
+5. **استعراض** — تبويبات البث المباشر / الأفلام / المسلسلات، وبحث، وتصفية حسب الفئة، وتقسيم
+   الصفحات.
+6. **تغيير الفئات** — زر **الفئات** يعيد فتح المنتقي بما لديك.
+7. **إعادة التسمية** — ✎ بجانب كل قناة أو **✎ الأسماء** للفئات، وتبقى بعد **تحديث**.
+8. **تحديث** — يعيد تنزيل المجموعات المعلَّمة دون فقدان الأسماء المعدّلة.
+9. **تصدير** — **M3U** أو **JSON** بالقائمة كاملة.
+10. **اللغة والوضع** — أزرار ES / EN / FR / AR وزر الشمس/القمر في الشريط العلوي.
+
+### حل المشكلات
+
+- **تُفتح نافذة ثم تُغلق**: غالبًا كان المنفذ 7788 مشغولًا. منذ الإصدار 1.0.1 يأخذ التطبيق المنفذ
+  الحر التالي (7789، 7790…) ويعيد استخدام نافذة مفتوحة. وإن استمر الفشل يُكتب الخطأ في
+  `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT\app\data\app-error.log`.
+- **يمنعه Windows أو يحذّر SmartScreen**: المثبِّتات غير موقّعة. مع **Smart App Control** قد يُحظر
+  ملف `.exe`؛ استخدم `.msi` في هذه الحالة.
+- **المتصفح لا يُفتح**: افتح العنوان الظاهر في الطرفية يدويًا.
+- **قائمتي لا تظهر**: كل تثبيت يحتفظ بقاعدته الخاصة في `app\data\iptv.db`.
 
 ### التشغيل من المصدر
 
@@ -291,7 +396,7 @@ node server.mjs --port=8080
 ### التجربة دون بوابة حقيقية
 
 ```bash
-npm run mock     # بوابة وهمية على http://127.0.0.1:7799 (المستخدم demo / demo)
+npm run mock                 # بوابة وهمية على http://127.0.0.1:7799 (المستخدم demo / demo)
 node test/order-check.mjs    # ترتيب الفئات وملف M3U
 node test/rename-check.mjs   # الأسماء المعدّلة
 ```
@@ -303,8 +408,8 @@ bash build/build.sh
 ```
 
 يحتاج **Inno Setup 6** (`ISCC.exe`) و**WiX v5** (`wix.exe`)، ويمكن تحديدهما بالمتغيرين `ISCC`
-و`WIX`. ينزّل السكربت Node 24.22.3 الرسمي لمعماريَّتي x64 وARM64، ويجهّز
-`build/out/payload-*`، وينشئ الأيقونة، ويبني المثبِّتات الأربعة، ويكتب `SHA256SUMS.txt`.
+و`WIX`. ينزّل السكربت Node 24.22.3 الرسمي لمعماريَّتي x64 وARM64، ويجهّز `build/out/payload-*`،
+وينشئ الأيقونة، ويبني المثبِّتات الأربعة، ويكتب `SHA256SUMS.txt`.
 
 ### البيانات والخصوصية
 
