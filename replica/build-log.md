@@ -39,6 +39,18 @@
   sirviendo HTML/JS/CSS/API en 7796 y base creada en `app\data`; los instaladores ARM64 se rechazan
   en x64 (MSI 1633, setup 1). Los binarios no están firmados: Smart App Control puede bloquearlos.
 
+## Arranque de la app instalada (1.0.1)
+
+- Síntoma: al abrir el acceso directo aparecía una ventana y se cerraba al instante. Causa: si el
+  puerto 7788 estaba ocupado, `server.listen` emitía `EADDRINUSE` sin manejador y Node terminaba.
+- Ahora el arranque prueba el puerto pedido y los 9 siguientes (`MAX_PORT_TRIES`); si el que
+  responde en `/api/sources` es esta misma app, avisa y reutiliza esa ventana (abre el navegador con
+  `--open`) en vez de fallar.
+- Cualquier error fatal se muestra, se anota en `app-error.log` junto a la base y la ventana espera a
+  que pulses Enter, en lugar de desaparecer.
+- Verificado: app ya abierta → mensaje y salida 0; puerto ocupado por otro programa → pasa a 7801 y
+  responde 200; puerto libre → 200; puerto 65535 ocupado → mensaje de error, registro y salida 1.
+
 ## Tema oscuro / claro
 
 - Todos los colores salen de variables en `:root`; `[data-theme='light']` redefine los mismos

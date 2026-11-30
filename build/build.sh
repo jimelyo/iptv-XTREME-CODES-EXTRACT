@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Genera los cuatro instaladores en build/out:
-#   IPTV-XTREME-CODES-EXTRACT-1.0.0-x64-setup.exe
-#   IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64-setup.exe
-#   IPTV-XTREME-CODES-EXTRACT-1.0.0-x64.msi
-#   IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64.msi
+#   IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe
+#   IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe
+#   IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi
+#   IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi
 #
 # Herramientas: Inno Setup 6 (ISCC) y WiX v5 (wix). Se pueden indicar con ISCC y WIX.
 set -euo pipefail
@@ -13,7 +13,7 @@ cd "$ROOT"
 
 ISCC="${ISCC:-/c/Users/Admin/AppData/Local/Programs/Inno Setup 6/ISCC.exe}"
 WIX="${WIX:-/c/Program Files/WiX Toolset v5.0/bin/wix.exe}"
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 # WiX (MSBuild) espera rutas de Windows, no rutas /c/... de MSYS.
 winpath() { cygpath -w "$1"; }
@@ -47,4 +47,4 @@ done
 echo
 echo '== Resultado =='
 ls -lh build/out/*.exe build/out/*.msi
-( cd build/out && sha256sum *.exe *.msi > SHA256SUMS.txt && cat SHA256SUMS.txt )
+( cd build/out && rm -f *.wixpdb && sha256sum *-$VERSION-*.exe *-$VERSION-*.msi > SHA256SUMS.txt && cat SHA256SUMS.txt )

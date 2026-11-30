@@ -569,10 +569,75 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  const address = server.address();
-  const url = `http://${HOST}:${address.port}/`;
-  console.log(`Lista Xtreme Codes escuchando en ${url}`);
+const MAX_PORT_TRIES = 10;
+const urlFor = (port) => `http://${HOST}:${port}/`;
+
+function listenOnce(port) {
+  return new Promise((resolve, reject) => {
+    const onError = (error) => reject(error);
+    server.once('error', onError);
+    server.listen(port, HOST, () => {
+      server.off('error', onError);
+      resolve();
+    });
+  });
+}
+
+// ¿El puerto lo ocupa ya esta misma app (una ventana abierta antes)?
+async function isOurApp(port) {
+  try {
+    const response = await fetch(`${urlFor(port)}api/sources`, { signal: AbortSignal.timeout(1500) });
+    const data = await response.json();
+    return Array.isArray(data?.items);
+  } catch {
+    return false;
+  }
+}
+
+function announce(port) {
+  console.log(`Lista Xtreme Codes escuchando en ${urlFor(port)}`);
   console.log(`Datos guardados en ${store.DB_PATH}`);
-  if (OPEN) openBrowser(url);
-});
+  console.log('Cierra esta ventana (o pulsa Ctrl+C) para detener la aplicación.');
+  if (OPEN) openBrowser(urlFor(port));
+}
+
+// Sin esto, un fallo al arrancar cierra la ventana antes de poder leer el error.
+function fail(error) {
+  console.error(`\nNo se pudo iniciar IPTV XTREME CODES EXTRACT: ${error.message}`);
+  try {
+    fs.appendFileSync(
+      path.join(path.dirname(store.DB_PATH), 'app-error.log'),
+      `[${new Date().toISOString()}] ${error.stack || error.message}\n`
+    );
+  } catch {}
+  if (process.stdin.isTTY) {
+    console.error('Pulsa Enter para cerrar esta ventana.');
+    process.stdin.resume();
+    process.stdin.once('data', () => process.exit(1));
+    return;
+  }
+  process.exit(1);
+}
+
+async function start() {
+  for (let attempt = 0; attempt < MAX_PORT_TRIES; attempt += 1) {
+    const port = PORT + attempt;
+    try {
+      await listenOnce(port);
+      announce(port);
+      return;
+    } catch (error) {
+      if (error.code !== 'EADDRINUSE') throw error;
+      if (attempt === 0 && (await isOurApp(port))) {
+        console.log(`Ya hay una ventana abierta de IPTV XTREME CODES EXTRACT en ${urlFor(port)}`);
+        console.log('Usa esa ventana o ciérrala antes de abrir otra.');
+        if (OPEN) openBrowser(urlFor(port));
+        return;
+      }
+      console.log(`El puerto ${port} está ocupado por otro programa; probando ${port + 1}…`);
+    }
+  }
+  throw new Error(`No hay ningún puerto libre entre ${PORT} y ${PORT + MAX_PORT_TRIES - 1}.`);
+}
+
+start().catch(fail);

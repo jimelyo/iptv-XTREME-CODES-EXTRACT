@@ -28,16 +28,19 @@ Descargas: [última versión](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRA
 
 | Instalador | Arquitectura | Cuándo usarlo |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64-setup.exe` | x64 | PC normal con Windows de 64 bits |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64-setup.exe` | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64.msi` | x64 | Instalación por directiva o con `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64.msi` | ARM64 | Igual, en equipos ARM |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | PC normal con Windows de 64 bits |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Instalación por directiva o con `msiexec /i` |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Igual, en equipos ARM |
 
 - Se instala **solo para tu usuario** en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, sin
   pedir administrador, con accesos en el menú Inicio y en el escritorio.
 - Al abrirlo arranca el servidor local y abre <http://127.0.0.1:7788> en el navegador. Cerrar la
   ventana negra (consola) detiene la app.
 - Los datos quedan en `app\data\iptv.db` dentro de esa carpeta.
+- Si el **puerto 7788** está ocupado usa el siguiente libre (7789, 7790…) y, si ya hay otra ventana de
+  la app abierta, la reutiliza en vez de fallar. Los errores de arranque se guardan en
+  `app\data\app-error.log`.
 - Los instaladores **no están firmados digitalmente**: SmartScreen puede avisar («Más información
   → Ejecutar de todas formas») y, en equipos con **Smart App Control** activado, Windows puede
   bloquearlos. En ese caso instala desde el `.msi` o ejecuta la app desde el código.
@@ -101,16 +104,18 @@ sincronizar y para construir las URLs de reproducción: no compartas `data\iptv.
 
 | Installer | Architecture | When to use it |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64-setup.exe` | x64 | Regular 64-bit Windows PC |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64-setup.exe` | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64.msi` | x64 | Managed installs or `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64.msi` | ARM64 | Same, on ARM devices |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | Regular 64-bit Windows PC |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Managed installs or `msiexec /i` |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Same, on ARM devices |
 
 - Installs **for the current user only** in `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, with
   no admin prompt, plus Start Menu and desktop shortcuts.
 - Launching it starts the local server and opens <http://127.0.0.1:7788>. Closing the console window
   stops the app.
 - Your data lives in `app\data\iptv.db` inside that folder.
+- If **port 7788** is taken it uses the next free one (7789, 7790…) and reuses an already running
+  window instead of failing. Startup errors are written to `app\data\app-error.log`.
 - The installers are **not code-signed**: SmartScreen may warn you (More info → Run anyway) and
   Windows **Smart App Control** can block them. Use the `.msi`, or run from source, in that case.
 - Check your download against `SHA256SUMS.txt`, published with every installer.
@@ -173,16 +178,19 @@ to re-sync and to build playback URLs — do not share `data\iptv.db`.
 
 | Programme d'installation | Architecture | Quand l'utiliser |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64-setup.exe` | x64 | PC Windows 64 bits classique |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64-setup.exe` | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64.msi` | x64 | Déploiement géré ou `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64.msi` | ARM64 | Idem, sur appareils ARM |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | PC Windows 64 bits classique |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | Déploiement géré ou `msiexec /i` |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | Idem, sur appareils ARM |
 
 - Installation **pour l'utilisateur courant** dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
   EXTRACT`, sans droits d'administrateur, avec raccourcis dans le menu Démarrer et sur le bureau.
 - Au lancement, le serveur local démarre et ouvre <http://127.0.0.1:7788>. Fermer la fenêtre noire
   (console) arrête l'application.
 - Les données restent dans `app\data\iptv.db` dans ce dossier.
+- Si le **port 7788** est occupé, l'application utilise le suivant (7789, 7790…) et réutilise une
+  fenêtre déjà ouverte au lieu d'échouer. Les erreurs de démarrage vont dans
+  `app\data\app-error.log`.
 - Les installateurs **ne sont pas signés** : SmartScreen peut avertir (Informations complémentaires
   → Exécuter quand même) et **Smart App Control** peut les bloquer. Dans ce cas, utilisez le `.msi`
   ou lancez l'application depuis les sources.
@@ -250,16 +258,18 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 
 | المثبِّت | المعمارية | متى تستخدمه |
 | --- | --- | --- |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64-setup.exe` | x64 | حاسوب Windows عادي 64 بت |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64-setup.exe` | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-x64.msi` | x64 | تثبيت مُدار أو عبر `msiexec /i` |
-| `IPTV-XTREME-CODES-EXTRACT-1.0.0-arm64.msi` | ARM64 | المثل على أجهزة ARM |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe` | x64 | حاسوب Windows عادي 64 بت |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe` | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi` | x64 | تثبيت مُدار أو عبر `msiexec /i` |
+| `IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi` | ARM64 | المثل على أجهزة ARM |
 
 - التثبيت **للمستخدم الحالي فقط** في `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT` دون
   صلاحيات المدير، مع اختصارات في قائمة ابدأ وعلى سطح المكتب.
 - عند التشغيل يبدأ الخادم المحلي ويُفتح <http://127.0.0.1:7788> في المتصفح. إغلاق نافذة الطرفية
   (السوداء) يوقف التطبيق.
 - تُحفظ البيانات في `app\data\iptv.db` داخل ذلك المجلد.
+- إذا كان **المنفذ 7788** مشغولًا تستخدم التطبيق المنفذ التالي (7789، 7790…) وتعيد استخدام نافذة
+  مفتوحة بدلًا من الفشل، وتُكتب أخطاء التشغيل في `app\data\app-error.log`.
 - المثبِّتات **غير موقّعة رقميًا**: قد يحذّر SmartScreen (مزيد من المعلومات ← التشغيل رغم ذلك)، وقد
   يمنعها **Smart App Control**. في هذه الحالة استخدم ملف `.msi` أو شغّل التطبيق من المصدر.
 - تحقّق من التنزيل عبر `SHA256SUMS.txt` المنشور مع كل مثبِّت.
