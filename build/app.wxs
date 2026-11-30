@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Instalador MSI (WiX v4+) de IPTV XTREME CODES EXTRACT.
+     build/build.sh pasa -arch y las variables SourceDir / IconFile. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="IPTV XTREME CODES EXTRACT"
+    Manufacturer="jimelyo"
+    Version="1.0.0"
+    UpgradeCode="8f1b7a62-2c4e-4e1b-9e0b-9a2c3d5e7f11"
+    Scope="perUser"
+    Compressed="yes"
+    Language="1033">
+
+    <MajorUpgrade DowngradeErrorMessage="Ya hay una versión más reciente instalada." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="IPTV XTREME CODES EXTRACT">
+          <Directory Id="APPDIR" Name="app">
+            <Directory Id="LIBDIR" Name="lib" />
+            <Directory Id="PUBLICDIR" Name="public" />
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="IPTV XTREME CODES EXTRACT" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentGroupRef Id="AppCore" />
+      <ComponentGroupRef Id="AppLib" />
+      <ComponentGroupRef Id="AppPublic" />
+      <ComponentGroupRef Id="Shortcuts" />
+    </Feature>
+  </Package>
+
+  <!-- Los archivos se cosechan por carpeta para conservar la estructura:
+       {app}\node.exe, {app}\app\server.mjs, {app}\app\lib\*, {app}\app\public\* -->
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.SourceDir)\node.exe" />
+    </ComponentGroup>
+    <ComponentGroup Id="AppCore" Directory="APPDIR">
+      <Files Include="$(var.SourceDir)\app\*.*" />
+    </ComponentGroup>
+    <ComponentGroup Id="AppLib" Directory="LIBDIR">
+      <Files Include="$(var.SourceDir)\app\lib\*.*" />
+    </ComponentGroup>
+    <ComponentGroup Id="AppPublic" Directory="PUBLICDIR">
+      <Files Include="$(var.SourceDir)\app\public\*.*" />
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ProgramsMenuDir" Name="IPTV XTREME CODES EXTRACT" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="Shortcuts">
+      <Component Id="MenuShortcut" Directory="ProgramsMenuDir" Guid="3c2a6f18-5d64-4b1e-9f0a-7b5c4d3e2f01">
+        <Shortcut
+          Id="MenuShortcut"
+          Name="IPTV XTREME CODES EXTRACT"
+          Target="[INSTALLFOLDER]node.exe"
+          Arguments="&quot;app\server.mjs&quot; --open"
+          WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="ProgramsMenuDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\jimelyo\IPTV XTREME CODES EXTRACT" Name="menu" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="3c2a6f18-5d64-4b1e-9f0a-7b5c4d3e2f02">
+        <Shortcut
+          Id="DesktopShortcut"
+          Name="IPTV XTREME CODES EXTRACT"
+          Target="[INSTALLFOLDER]node.exe"
+          Arguments="&quot;app\server.mjs&quot; --open"
+          WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\jimelyo\IPTV XTREME CODES EXTRACT" Name="desktop" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

@@ -14,8 +14,30 @@
 | 2026-11-29 | orden de categorías en el M3U | hecho | flechas ▲ ▼ en el selector (formulario y modal); el orden viaja en `sources.selection` y el M3U agrupa en ese orden |
 | 2026-11-29 | verificación orden | hecho | `test/order-check.mjs`: 10 comprobaciones (orden guardado, Cine antes que Deportes, Comedia antes que Acción, reordenar + Actualizar) |
 | 2026-11-29 | desplazamiento al arrastrar | hecho | cerca de los bordes de la lista (~40 px) se desplaza hasta 18 px por fotograma y la fila arrastrada sigue al puntero |
+| 2026-11-30 | instaladores Windows | hecho | `build/`: payload con Node 24.22.3 (x64 y ARM64), Inno Setup 6 → `.exe`, WiX v5 → `.msi`; instalación por usuario en `%LOCALAPPDATA%\Programs`, accesos directos y `--open` |
 | 2026-11-29 | tema oscuro / claro | hecho | bloque `[data-theme='light']` con los mismos tokens, botón en la cabecera y preferencia en localStorage; `color-scheme` para controles nativos |
 | 2026-11-29 | idiomas ES / EN / FR / AR | hecho | `public/i18n.js` con 4 diccionarios; `data-i18n` en el HTML; preferencia en localStorage; `dir=rtl` en árabe |
+
+## Instaladores de Windows
+
+- `build/payload.sh` descarga Node 24.22.3 oficial para `x64` y `arm64`, verifica el zip con el
+  SHA-256 publicado por nodejs.org y monta `build/out/payload-<arch>/` (`node.exe` + `app/` con
+  `server.mjs`, `lib`, `public`, `package.json` y el README).
+- `build/app.iss` (Inno Setup 6) genera el `.exe`; `build/app.wxs` (WiX v5) genera el `.msi`. Los dos
+  instalan **por usuario** en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`
+  (`PrivilegesRequired=lowest` / `Scope="perUser"`), sin administrador, con accesos en el menú
+  Inicio y en el escritorio que arrancan `node.exe app\server.mjs --open`.
+- `server.mjs --open` (o `IPTV_OPEN=1`) abre el navegador al arrancar; el aviso de consola usa
+  `store.DB_PATH` para mostrar la base real.
+- Los datos quedan en `app\data\iptv.db`; al desinstalar se conserva esa carpeta porque la crea la
+  app en tiempo de ejecución.
+- `build/make-icon.mjs` dibuja el `.ico` (16-256 px, DIB) sin dependencias: Inno rechaza los ICO que
+  solo llevan un PNG de 256 px.
+- Compilación: `bash build/build.sh` (variables `ISCC` y `WIX`). WiX v7 no se usa porque exige
+  aceptar el acuerdo OSMF; se compila con WiX v5.
+- Verificado en Windows x64: instalación y desinstalación silenciosas del `.msi` y del `.exe`, app
+  sirviendo HTML/JS/CSS/API en 7796 y base creada en `app\data`; los instaladores ARM64 se rechazan
+  en x64 (MSI 1633, setup 1). Los binarios no están firmados: Smart App Control puede bloquearlos.
 
 ## Tema oscuro / claro
 

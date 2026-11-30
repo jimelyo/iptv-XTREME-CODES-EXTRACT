@@ -12,3 +12,7 @@ node_modules/
 
 # Registros y temporales
 *.log
+
+# Intermedios y resultados del empaquetado
+build/work/
+build/out/

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import http from 'node:http';
 import fs from 'node:fs';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -32,6 +33,22 @@ function resolvePort() {
 
 const PORT = resolvePort();
 const HOST = process.env.IPTV_HOST || '127.0.0.1';
+const OPEN = process.argv.includes('--open') || process.env.IPTV_OPEN === '1';
+
+// En el instalador de Windows, el acceso directo arranca con --open.
+function openBrowser(url) {
+  const [command, args] =
+    process.platform === 'win32'
+      ? ['cmd', ['/c', 'start', '', url]]
+      : process.platform === 'darwin'
+        ? ['open', [url]]
+        : ['xdg-open', [url]];
+  try {
+    spawn(command, args, { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+  } catch {
+    console.log(`Abre ${url} en el navegador.`);
+  }
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -554,6 +571,8 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const address = server.address();
-  console.log(`Lista Xtreme Codes escuchando en http://${HOST}:${address.port}`);
-  console.log(`Datos guardados en ${path.join(__dirname, 'data', 'iptv.db')}`);
+  const url = `http://${HOST}:${address.port}/`;
+  console.log(`Lista Xtreme Codes escuchando en ${url}`);
+  console.log(`Datos guardados en ${store.DB_PATH}`);
+  if (OPEN) openBrowser(url);
 });
