@@ -1,14 +1,69 @@
 {
   "name": "lista-xtreme-codes",
-  "version": "1.0.1",
+  "productName": "IPTV XTREME CODES EXTRACT",
+  "version": "1.0.2",
   "private": true,
+  "author": "jimelyo",
   "description": "Guarda la lista de canales de un portal Xtreme Codes (IPTV Smarters Pro) en SQLite y la exporta a M3U/JSON.",
   "type": "module",
+  "main": "electron/main.mjs",
   "engines": {
     "node": ">=22.5"
   },
   "scripts": {
-    "start": "node server.mjs",
-    "mock": "node test/mock-portal.mjs"
+    "start": "electron .",
+    "start:web": "node server.mjs",
+    "mock": "node test/mock-portal.mjs",
+    "icon": "node build/make-icon.mjs electron/icon.ico",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.jimelyo.iptvxtremecodesextract",
+    "productName": "IPTV XTREME CODES EXTRACT",
+    "directories": {
+      "output": "build/out/electron",
+      "buildResources": "electron"
+    },
+    "files": [
+      "electron/main.mjs",
+      "electron/icon.ico",
+      "server.mjs",
+      "lib/**/*",
+      "public/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "electron/icon.ico",
+      "artifactName": "IPTV-XTREME-CODES-EXTRACT-${version}-${arch}.${ext}",
+      "target": [
+        { "target": "nsis", "arch": ["x64", "arm64"] },
+        { "target": "msi", "arch": ["x64", "arm64"] }
+      ]
+    },
+    "nsis": {
+      "artifactName": "IPTV-XTREME-CODES-EXTRACT-${version}-${arch}-setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IPTV XTREME CODES EXTRACT",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IPTV XTREME CODES EXTRACT",
+      "upgradeCode": "8E6F2F8C-3E37-4C39-8F5F-6E1D8A0A9B21"
+    }
   }
 }

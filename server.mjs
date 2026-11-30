@@ -570,13 +570,13 @@ const server = http.createServer(async (req, res) => {
 });
 
 const MAX_PORT_TRIES = 10;
-const urlFor = (port) => `http://${HOST}:${port}/`;
+const urlFor = (port, host = HOST) => `http://${host}:${port}/`;
 
-function listenOnce(port) {
+function listenOnce(port, host = HOST) {
   return new Promise((resolve, reject) => {
     const onError = (error) => reject(error);
     server.once('error', onError);
-    server.listen(port, HOST, () => {
+    server.listen(port, host, () => {
       server.off('error', onError);
       resolve();
     });
@@ -598,7 +598,6 @@ function announce(port) {
   console.log(`Lista Xtreme Codes escuchando en ${urlFor(port)}`);
   console.log(`Datos guardados en ${store.DB_PATH}`);
   console.log('Cierra esta ventana (o pulsa Ctrl+C) para detener la aplicación.');
-  if (OPEN) openBrowser(urlFor(port));
 }
 
 // Sin esto, un fallo al arrancar cierra la ventana antes de poder leer el error.
@@ -619,25 +618,56 @@ function fail(error) {
   process.exit(1);
 }
 
-async function start() {
+// Arranca el servidor y devuelve dónde quedó escuchando. También la usa la
+// versión de escritorio (Electron), que carga esa URL en su propia ventana.
+// `adopt: false` evita reutilizar una ventana abierta en modo navegador.
+export async function startServer({
+  port = PORT,
+  host = HOST,
+  open = OPEN,
+  quiet = false,
+  adopt = true,
+} = {}) {
   for (let attempt = 0; attempt < MAX_PORT_TRIES; attempt += 1) {
-    const port = PORT + attempt;
+    const candidate = port + attempt;
+    const url = urlFor(candidate, host);
     try {
-      await listenOnce(port);
-      announce(port);
-      return;
+      await listenOnce(candidate, host);
+      if (!quiet) {
+        announce(candidate);
+        if (open) openBrowser(url);
+      }
+      return {
+        port: candidate,
+        url,
+        adopted: false,
+        close: () =>
+          new Promise((resolve) => {
+            server.closeAllConnections?.();
+            server.close(() => resolve());
+          }),
+      };
     } catch (error) {
       if (error.code !== 'EADDRINUSE') throw error;
-      if (attempt === 0 && (await isOurApp(port))) {
-        console.log(`Ya hay una ventana abierta de IPTV XTREME CODES EXTRACT en ${urlFor(port)}`);
-        console.log('Usa esa ventana o ciérrala antes de abrir otra.');
-        if (OPEN) openBrowser(urlFor(port));
-        return;
+      if (adopt && attempt === 0 && (await isOurApp(candidate))) {
+        if (!quiet) {
+          console.log(`Ya hay una ventana abierta de IPTV XTREME CODES EXTRACT en ${url}`);
+          console.log('Usa esa ventana o ciérrala antes de abrir otra.');
+          if (open) openBrowser(url);
+        }
+        return { port: candidate, url, adopted: true, close: async () => {} };
       }
-      console.log(`El puerto ${port} está ocupado por otro programa; probando ${port + 1}…`);
+      if (!quiet) console.log(`El puerto ${candidate} está ocupado por otro programa; probando ${candidate + 1}…`);
     }
   }
-  throw new Error(`No hay ningún puerto libre entre ${PORT} y ${PORT + MAX_PORT_TRIES - 1}.`);
+  throw new Error(`No hay ningún puerto libre entre ${port} y ${port + MAX_PORT_TRIES - 1}.`);
 }
 
-start().catch(fail);
+// Solo se arranca sola cuando se ejecuta `node server.mjs`, no al importarla
+// desde Electron.
+const runsAsCli =
+  !process.versions.electron &&
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (runsAsCli) startServer().catch(fail);

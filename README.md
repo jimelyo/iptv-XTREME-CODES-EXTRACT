@@ -6,7 +6,7 @@ Guarda en tu equipo los grupos, categorías y canales de un portal **Xtreme Code
 **Idiomas / Languages / Langues / اللغات:**
 [Español](#español) · [English](#english) · [Français](#français) · [العربية](#العربية)
 
-**Última versión: 1.0.1** ·
+**Última versión: 1.0.2** ·
 [Descargas](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest) ·
 [Cambios](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases)
 
@@ -32,17 +32,19 @@ nombres editados y exportación a M3U/JSON. Todo local: nada sale de tu equipo.
 
 | Instalador | Arquitectura | Cuándo usarlo |
 | --- | --- | --- |
-| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | PC normal con Windows de 64 bits |
-| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
-| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Instalación por directiva o con `msiexec /i` |
-| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Igual, en equipos ARM |
+| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | PC normal con Windows de 64 bits |
+| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
+| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Instalación por directiva o con `msiexec /i` |
+| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Igual, en equipos ARM |
 
 - Se instala **solo para tu usuario** en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, sin
   pedir administrador, con accesos en el menú Inicio y en el escritorio. Incluye Node.js 24.22.3:
   **no hace falta tener Node instalado**.
-- Al abrirlo arranca el servidor local y abre <http://127.0.0.1:7788> en el navegador. La ventana
-  negra (consola) es la app: si la cierras, se detiene.
-- Los datos quedan en `app\data\iptv.db` dentro de esa carpeta.
+- Al abrirlo se abre **su propia ventana** (Electron): no hace falta navegador ni consola. La
+  interfaz sigue escuchando solo en <http://127.0.0.1:7788>, por si quieres abrirla también en el
+  navegador.
+- Los datos quedan en `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` y se conservan al
+  actualizar o desinstalar.
 - Comprueba la descarga con [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
 
 ### Cómo se usa
@@ -63,18 +65,20 @@ nombres editados y exportación a M3U/JSON. Todo local: nada sale de tu equipo.
 
 ### Solución de problemas
 
-- **Se abre una ventana y se cierra**: normalmente el puerto 7788 estaba ocupado. Desde la 1.0.1 la
-  app usa el siguiente puerto libre (7789, 7790…) y, si ya hay otra ventana abierta, la reutiliza.
-  Si aun así falla, el error queda en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
-  EXTRACT\app\data\app-error.log`.
+- **No se abre o se cierra**: el motivo queda escrito en `%APPDATA%\IPTV XTREME CODES
+  EXTRACT\data\app-error.log`. Si ya hay una ventana abierta, el segundo doble clic solo la enfoca.
 - **Windows lo bloquea o SmartScreen avisa**: los instaladores no están firmados. En equipos con
   **Smart App Control** activado puede bloquear el `.exe`; instala entonces desde el `.msi`.
-- **No se abre el navegador**: entra a mano en la dirección que muestra la consola.
-- **Mi lista no aparece**: cada instalación guarda su propia base en `app\data\iptv.db`.
+- **Mi lista no aparece**: la base está en `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` y cada
+  usuario de Windows tiene la suya. Si venías de la versión de consola, copia ahí el `iptv.db`
+  antiguo.
 
 ### Desde el código
 
 Requiere **Node.js 24 o superior** (usa `node:sqlite`, sin dependencias externas).
+
+**Versión de escritorio (Electron):** `npm install` y luego `npm start` abren la app en su propia
+ventana, sin navegador ni consola. `npm run start:web` mantiene el modo navegador.
 
 ```bash
 node server.mjs          # http://127.0.0.1:7788
@@ -98,12 +102,13 @@ node test/rename-check.mjs   # nombres editados
 ### Compilar los instaladores
 
 ```bash
-bash build/build.sh
+npm install
+npm run dist      # EXE (NSIS) y MSI para x64 y ARM64 en build/out/electron
 ```
 
-Necesita **Inno Setup 6** (`ISCC.exe`) y **WiX v5** (`wix.exe`); se pueden indicar con las variables
-`ISCC` y `WIX`. El script descarga Node 24.22.3 oficial para x64 y ARM64, monta el contenido en
-`build/out/payload-*`, genera el icono, compila los cuatro instaladores y escribe `SHA256SUMS.txt`.
+Usa **electron-builder** con el icono de `electron/icon.ico` (regenerable con `npm run icon`). Solo
+se generan instaladores de Windows: **no hay APK** porque Electron no existe en Android y la app
+necesita `node:sqlite`, que Android no incluye.
 
 ### Datos y privacidad
 
@@ -133,17 +138,18 @@ edited names and M3U/JSON export. Everything is local: nothing leaves your compu
 
 | Installer | Architecture | When to use it |
 | --- | --- | --- |
-| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | Regular 64-bit Windows PC |
-| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
-| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Managed installs or `msiexec /i` |
-| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Same, on ARM devices |
+| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | Regular 64-bit Windows PC |
+| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
+| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Managed installs or `msiexec /i` |
+| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Same, on ARM devices |
 
 - Installs **for the current user only** in `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, with
   no admin prompt, plus Start Menu and desktop shortcuts. It bundles Node.js 24.22.3, so **Node is
   not required**.
-- Launching it starts the local server and opens <http://127.0.0.1:7788>. The black console window
-  *is* the app: closing it stops everything.
-- Your data lives in `app\data\iptv.db` inside that folder.
+- Launching it opens **its own window** (Electron): no browser and no console needed. The UI still
+  listens on <http://127.0.0.1:7788> only, in case you want it in a browser too.
+- Your data lives in `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` and survives updates and
+  uninstalls.
 - Check your download against
   [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
 
@@ -164,17 +170,19 @@ edited names and M3U/JSON export. Everything is local: nothing leaves your compu
 
 ### Troubleshooting
 
-- **A window opens and closes**: usually port 7788 was busy. Since 1.0.1 the app takes the next free
-  port (7789, 7790…) and reuses an already running window. If it still fails, the error is written to
-  `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT\app\data\app-error.log`.
+- **It does not open, or closes**: the reason is written to `%APPDATA%\IPTV XTREME CODES
+  EXTRACT\data\app-error.log`. If a window is already open, a second double click just focuses it.
 - **Windows blocks it or SmartScreen warns**: the installers are not code-signed. On machines with
   **Smart App Control** the `.exe` may be blocked — use the `.msi` instead.
-- **The browser does not open**: go to the address printed in the console.
-- **My list is missing**: every install keeps its own database in `app\data\iptv.db`.
+- **My list is missing**: the database is at `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db`, and
+  each Windows user has their own. Coming from the console version? Copy your old `iptv.db` there.
 
 ### From source
 
 Requires **Node.js 24 or newer** (it uses `node:sqlite`; no external dependencies).
+
+**Desktop build (Electron):** `npm install` then `npm start` opens the app in its own window, with no
+browser and no console. `npm run start:web` keeps the browser mode.
 
 ```bash
 node server.mjs          # http://127.0.0.1:7788
@@ -197,12 +205,13 @@ node test/rename-check.mjs   # edited names
 ### Build the installers
 
 ```bash
-bash build/build.sh
+npm install
+npm run dist      # NSIS EXE and MSI for x64 and ARM64 in build/out/electron
 ```
 
-Needs **Inno Setup 6** (`ISCC.exe`) and **WiX v5** (`wix.exe`); override with the `ISCC` and `WIX`
-variables. The script downloads official Node 24.22.3 for x64 and ARM64, assembles
-`build/out/payload-*`, generates the icon, builds all four installers and writes `SHA256SUMS.txt`.
+Uses **electron-builder** with the icon in `electron/icon.ico` (regenerate with `npm run icon`).
+Windows installers only: **there is no APK**, because Electron does not exist on Android and the app
+needs `node:sqlite`, which Android does not ship.
 
 ### Data and privacy
 
@@ -233,17 +242,18 @@ catégories, noms modifiés et export M3U/JSON. Tout reste en local : rien ne qu
 
 | Programme d'installation | Architecture | Quand l'utiliser |
 | --- | --- | --- |
-| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | PC Windows 64 bits classique |
-| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
-| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | Déploiement géré ou `msiexec /i` |
-| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | Idem, sur appareils ARM |
+| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | PC Windows 64 bits classique |
+| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
+| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Déploiement géré ou `msiexec /i` |
+| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Idem, sur appareils ARM |
 
 - Installation **pour l'utilisateur courant** dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
   EXTRACT`, sans droits d'administrateur, avec raccourcis dans le menu Démarrer et sur le bureau.
   Node.js 24.22.3 est inclus : **Node n'est pas nécessaire**.
-- Au lancement, le serveur local démarre et ouvre <http://127.0.0.1:7788>. La fenêtre noire (console)
-  *est* l'application : la fermer arrête tout.
-- Les données restent dans `app\data\iptv.db` dans ce dossier.
+- Au lancement s'ouvre **sa propre fenêtre** (Electron) : aucun navigateur ni console. L'interface
+  n'écoute toujours que sur <http://127.0.0.1:7788>, si vous voulez aussi l'ouvrir dans un navigateur.
+- Les données restent dans `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` et survivent aux mises
+  à jour et à la désinstallation.
 - Vérifiez le téléchargement avec
   [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
 
@@ -265,18 +275,20 @@ catégories, noms modifiés et export M3U/JSON. Tout reste en local : rien ne qu
 
 ### Dépannage
 
-- **Une fenêtre s'ouvre et se ferme** : le port 7788 était généralement occupé. Depuis la 1.0.1
-  l'application prend le port libre suivant (7789, 7790…) et réutilise une fenêtre déjà ouverte. Si
-  cela échoue encore, l'erreur est écrite dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
-  EXTRACT\app\data\app-error.log`.
+- **Elle ne s'ouvre pas, ou se ferme** : la raison est écrite dans `%APPDATA%\IPTV XTREME CODES
+  EXTRACT\data\app-error.log`. Si une fenêtre est déjà ouverte, un second double-clic l'active.
 - **Windows le bloque ou SmartScreen avertit** : les installateurs ne sont pas signés. Avec **Smart
   App Control**, le `.exe` peut être bloqué — utilisez alors le `.msi`.
-- **Le navigateur ne s'ouvre pas** : ouvrez l'adresse affichée dans la console.
-- **Ma liste n'apparaît pas** : chaque installation garde sa propre base dans `app\data\iptv.db`.
+- **Ma liste n'apparaît pas** : la base est dans `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db`,
+  et chaque utilisateur Windows a la sienne. Vous veniez de la version console ? Copiez-y votre
+  ancien `iptv.db`.
 
 ### Depuis les sources
 
 Nécessite **Node.js 24 ou plus** (module `node:sqlite`, aucune dépendance externe).
+
+**Version bureau (Electron) :** `npm install` puis `npm start` ouvrent l'application dans sa propre
+fenêtre, sans navigateur ni console. `npm run start:web` conserve le mode navigateur.
 
 ```bash
 node server.mjs          # http://127.0.0.1:7788
@@ -300,12 +312,13 @@ node test/rename-check.mjs   # noms modifiés
 ### Compiler les installateurs
 
 ```bash
-bash build/build.sh
+npm install
+npm run dist      # EXE (NSIS) et MSI pour x64 et ARM64 dans build/out/electron
 ```
 
-Exige **Inno Setup 6** (`ISCC.exe`) et **WiX v5** (`wix.exe`) ; utilisez les variables `ISCC` et
-`WIX` pour les indiquer. Le script télécharge Node 24.22.3 officiel pour x64 et ARM64, prépare
-`build/out/payload-*`, génère l'icône, compile les quatre installateurs et écrit `SHA256SUMS.txt`.
+Utilise **electron-builder** avec l'icône `electron/icon.ico` (regénérable via `npm run icon`).
+Installateurs Windows uniquement : **il n'y a pas d'APK**, car Electron n'existe pas sur Android et
+l'application a besoin de `node:sqlite`, absent d'Android.
 
 ### Données et confidentialité
 
@@ -339,17 +352,18 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 
 | المثبِّت | المعمارية | متى تستخدمه |
 | --- | --- | --- |
-| [`…-1.0.1-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64-setup.exe) | x64 | حاسوب Windows عادي 64 بت |
-| [`…-1.0.1-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64-setup.exe) | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
-| [`…-1.0.1-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-x64.msi) | x64 | تثبيت مُدار أو عبر `msiexec /i` |
-| [`…-1.0.1-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.1-arm64.msi) | ARM64 | المثل على أجهزة ARM |
+| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | حاسوب Windows عادي 64 بت |
+| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
+| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | تثبيت مُدار أو عبر `msiexec /i` |
+| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | المثل على أجهزة ARM |
 
 - التثبيت **للمستخدم الحالي فقط** في `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT` دون
   صلاحيات المدير، مع اختصارات في قائمة ابدأ وعلى سطح المكتب. يتضمن Node.js 24.22.3، فلا حاجة إلى
   تثبيت Node.
-- عند التشغيل يبدأ الخادم المحلي ويُفتح <http://127.0.0.1:7788> في المتصفح. نافذة الطرفية السوداء
-  هي التطبيق: إغلاقها يوقفه.
-- تُحفظ البيانات في `app\data\iptv.db` داخل ذلك المجلد.
+- عند التشغيل تُفتح **نافذة التطبيق نفسها** (Electron) دون متصفح أو طرفية. وتبقى الواجهة تستمع
+  على <http://127.0.0.1:7788> فقط، إن أردت فتحها في متصفح أيضًا.
+- تُحفظ البيانات في `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` وتبقى بعد التحديث أو إزالة
+  التثبيت.
 - تحقّق من التنزيل عبر
   [`SHA256SUMS.txt`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/SHA256SUMS.txt).
 
@@ -371,17 +385,19 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 
 ### حل المشكلات
 
-- **تُفتح نافذة ثم تُغلق**: غالبًا كان المنفذ 7788 مشغولًا. منذ الإصدار 1.0.1 يأخذ التطبيق المنفذ
-  الحر التالي (7789، 7790…) ويعيد استخدام نافذة مفتوحة. وإن استمر الفشل يُكتب الخطأ في
-  `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT\app\data\app-error.log`.
+- **لا تُفتح أو تُغلق**: يُكتب السبب في `%APPDATA%\IPTV XTREME CODES EXTRACT\data\app-error.log`.
+  وإذا كانت هناك نافذة مفتوحة فإن النقر المزدوج الثاني يكتفي بإحضارها.
 - **يمنعه Windows أو يحذّر SmartScreen**: المثبِّتات غير موقّعة. مع **Smart App Control** قد يُحظر
   ملف `.exe`؛ استخدم `.msi` في هذه الحالة.
-- **المتصفح لا يُفتح**: افتح العنوان الظاهر في الطرفية يدويًا.
-- **قائمتي لا تظهر**: كل تثبيت يحتفظ بقاعدته الخاصة في `app\data\iptv.db`.
+- **قائمتي لا تظهر**: القاعدة في `%APPDATA%\IPTV XTREME CODES EXTRACT\data\iptv.db` ولكل مستخدم
+  Windows قاعدته. إن كنت قادمًا من نسخة الطرفية فانسخ ملف `iptv.db` القديم إلى هناك.
 
 ### التشغيل من المصدر
 
 يتطلب **Node.js 24 أو أحدث** (يستخدم `node:sqlite`، دون أي اعتماديات خارجية).
+
+**نسخة سطح المكتب (Electron):** يفتح `npm install` ثم `npm start` التطبيق في نافذة خاصة، بلا متصفح
+ولا طرفية. ويُبقي `npm run start:web` وضع المتصفح.
 
 ```bash
 node server.mjs          # http://127.0.0.1:7788
@@ -404,12 +420,13 @@ node test/rename-check.mjs   # الأسماء المعدّلة
 ### بناء المثبِّتات
 
 ```bash
-bash build/build.sh
+npm install
+npm run dist      # EXE (NSIS) وMSI لـ x64 وARM64 في build/out/electron
 ```
 
-يحتاج **Inno Setup 6** (`ISCC.exe`) و**WiX v5** (`wix.exe`)، ويمكن تحديدهما بالمتغيرين `ISCC`
-و`WIX`. ينزّل السكربت Node 24.22.3 الرسمي لمعماريَّتي x64 وARM64، ويجهّز `build/out/payload-*`،
-وينشئ الأيقونة، ويبني المثبِّتات الأربعة، ويكتب `SHA256SUMS.txt`.
+يستخدم **electron-builder** وأيقونة `electron/icon.ico` (يمكن إعادة توليدها بـ `npm run icon`).
+مثبِّتات Windows فقط: **لا يوجد APK** لأن Electron غير موجود على Android والتطبيق يحتاج
+`node:sqlite` غير المتوفر في Android.
 
 ### البيانات والخصوصية
 

@@ -1,0 +1,131 @@
+// Versión de escritorio (Electron) de IPTV XTREME CODES EXTRACT.
+//
+// El servidor de server.mjs se arranca en este mismo proceso y escucha en
+// 127.0.0.1; la ventana carga esa URL, así que no hace falta abrir el navegador
+// ni dejar una ventana de consola detrás.
+import { app, BrowserWindow, Menu, dialog, shell } from 'electron';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const APP_ROOT = path.join(__dirname, '..');
+const TITLE = 'IPTV XTREME CODES EXTRACT';
+
+// La base de datos va a %APPDATA%\<app>\data: la carpeta del programa puede ser
+// de solo lectura y no debe contener datos del usuario.
+const DATA_DIR = process.env.IPTV_DATA_DIR || path.join(app.getPath('userData'), 'data');
+process.env.IPTV_DATA_DIR = DATA_DIR;
+
+let mainWindow = null;
+let backend = null;
+
+function logError(error) {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.appendFileSync(
+      path.join(DATA_DIR, 'app-error.log'),
+      `[${new Date().toISOString()}] ${error?.stack || error?.message || error}\n`
+    );
+  } catch {
+    // Si ni siquiera se puede escribir el registro, queda el diálogo de error.
+  }
+}
+
+// Icono generado por build/make-icon.mjs (el mismo que usan los instaladores).
+function iconPath() {
+  const candidates = [
+    path.join(APP_ROOT, 'electron', 'icon.ico'),
+    path.join(APP_ROOT, 'build', 'work', 'icon.ico'),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate));
+}
+
+function showError(message) {
+  const log = path.join(DATA_DIR, 'app-error.log');
+  dialog.showErrorBox(`${TITLE} no pudo iniciarse`, `${message}\n\nDetalles en:\n${log}`);
+}
+
+async function createWindow(url) {
+  mainWindow = new BrowserWindow({
+    width: 1280,
+    height: 860,
+    minWidth: 960,
+    minHeight: 640,
+    title: TITLE,
+    backgroundColor: '#0d1117',
+    show: false,
+    autoHideMenuBar: true,
+    icon: iconPath(),
+    webPreferences: {
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      spellcheck: false,
+    },
+  });
+
+  mainWindow.once('ready-to-show', () => mainWindow.show());
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+
+  // Un enlace externo (portal, web del proyecto…) se abre en el navegador y no
+  // dentro de la ventana de la app.
+  mainWindow.webContents.setWindowOpenHandler(({ url: target }) => {
+    if (/^https?:/i.test(target) && !target.startsWith(url)) shell.openExternal(target);
+    return { action: 'deny' };
+  });
+  mainWindow.webContents.on('will-navigate', (event, target) => {
+    if (target.startsWith(url)) return;
+    event.preventDefault();
+    if (/^https?:/i.test(target)) shell.openExternal(target);
+  });
+
+  if (process.env.IPTV_DEBUG) {
+    mainWindow.webContents.on('did-finish-load', async () => {
+      const info = await mainWindow.webContents
+        .executeJavaScript('({ title: document.title, nodes: document.body.children.length })')
+        .catch((error) => ({ error: error.message }));
+      console.log('[electron] cargada', JSON.stringify(info), mainWindow.webContents.getURL());
+    });
+    mainWindow.webContents.on('did-fail-load', (_event, code, description) => {
+      console.log('[electron] fallo de carga', code, description);
+    });
+  }
+
+  await mainWindow.loadURL(url);
+}
+
+// Un solo proceso: el segundo doble clic enfoca la ventana que ya está abierta.
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.setAppUserModelId('com.jimelyo.iptv-xtreme-codes-extract');
+
+  app.on('second-instance', () => {
+    if (!mainWindow) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.focus();
+  });
+
+  app.whenReady().then(async () => {
+    Menu.setApplicationMenu(null);
+    try {
+      const { startServer } = await import('../server.mjs');
+      backend = await startServer({ quiet: true, adopt: false });
+      await createWindow(backend.url);
+      if (process.env.IPTV_DEBUG) console.log('[electron] escuchando en', backend.url);
+    } catch (error) {
+      logError(error);
+      showError(error.message || 'Error inesperado.');
+      app.quit();
+    }
+  });
+
+  app.on('window-all-closed', () => app.quit());
+  app.on('before-quit', () => {
+    backend?.close?.();
+    backend = null;
+  });
+}
