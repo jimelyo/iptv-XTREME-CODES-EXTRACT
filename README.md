@@ -6,7 +6,7 @@ Guarda en tu equipo los grupos, categorías y canales de un portal **Xtreme Code
 **Idiomas / Languages / Langues / اللغات:**
 [Español](#español) · [English](#english) · [Français](#français) · [العربية](#العربية)
 
-**Última versión: 1.0.2** ·
+**Última versión: 1.0.3** ·
 [Descargas](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest) ·
 [Cambios](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases)
 
@@ -26,7 +26,7 @@ nombres editados y exportación a M3U/JSON. Todo local: nada sale de tu equipo.
 - Renombra canales y categorías sin perder los nombres al pulsar **Actualizar**.
 - Búsqueda por nombre / EPG / ID, filtro por categoría y paginado de 100 en 100.
 - Exporta **M3U** (con `tvg-id`, `tvg-logo` y `group-title`) y **JSON** agrupado por tipo.
-- Interfaz en **español, inglés, francés y árabe** (RTL) y **tema oscuro / claro**.
+- Interfaz en **español, inglés, francés y árabe** (RTL) y **tema automático: sigue el modo claro u oscuro de Windows**.
 
 ### Capturas
 
@@ -48,10 +48,10 @@ se exporta en ese orden.*
 
 | Instalador | Arquitectura | Cuándo usarlo |
 | --- | --- | --- |
-| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | PC normal con Windows de 64 bits |
-| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
-| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Instalación por directiva o con `msiexec /i` |
-| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Igual, en equipos ARM |
+| [`…-1.0.3-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64-setup.exe) | x64 | PC normal con Windows de 64 bits |
+| [`…-1.0.3-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64-setup.exe) | ARM64 | Surface / equipos Snapdragon (Windows on ARM) |
+| [`…-1.0.3-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64.msi) | x64 | Instalación por directiva o con `msiexec /i` |
+| [`…-1.0.3-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64.msi) | ARM64 | Igual, en equipos ARM |
 
 - Se instala **solo para tu usuario** en `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, sin
   pedir administrador, con accesos en el menú Inicio y en el escritorio. Incluye Node.js 24.22.3:
@@ -77,7 +77,7 @@ se exporta en ese orden.*
 7. **Renombrar** — ✎ en cada canal o **✎ Nombres** para las categorías; se conserva al **Actualizar**.
 8. **Actualizar** — vuelve a descargar los grupos marcados sin perder los nombres editados.
 9. **Exportar** — **M3U** o **JSON** con la lista completa.
-10. **Idioma y tema** — botones ES / EN / FR / AR y sol/luna en la cabecera.
+10. **Idioma y tema** — botones ES / EN / FR / AR; el tema (claro u oscuro) es el mismo que tenga Windows.
 
 ### Solución de problemas
 
@@ -148,7 +148,7 @@ edited names and M3U/JSON export. Everything is local: nothing leaves your compu
 - Renames channels and categories; edited names survive **Refresh**.
 - Search by name / EPG / ID, category filter and 100-per-page paging.
 - Exports **M3U** (`tvg-id`, `tvg-logo`, `group-title`) and **JSON** grouped by type.
-- UI in **Spanish, English, French and Arabic** (RTL) with a **dark / light theme**.
+- UI in **Spanish, English, French and Arabic** (RTL) and a **theme that follows the system's light/dark mode**.
 
 ### Screenshots
 
@@ -170,10 +170,10 @@ is exported in that order.*
 
 | Installer | Architecture | When to use it |
 | --- | --- | --- |
-| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | Regular 64-bit Windows PC |
-| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
-| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Managed installs or `msiexec /i` |
-| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Same, on ARM devices |
+| [`…-1.0.3-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64-setup.exe) | x64 | Regular 64-bit Windows PC |
+| [`…-1.0.3-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64-setup.exe) | ARM64 | Surface / Snapdragon devices (Windows on ARM) |
+| [`…-1.0.3-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64.msi) | x64 | Managed installs or `msiexec /i` |
+| [`…-1.0.3-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64.msi) | ARM64 | Same, on ARM devices |
 
 - Installs **for the current user only** in `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT`, with
   no admin prompt, plus Start Menu and desktop shortcuts. It bundles Node.js 24.22.3, so **Node is
@@ -198,7 +198,7 @@ is exported in that order.*
 7. **Rename** — ✎ on each channel, or **✎ Names** for categories; names survive **Refresh**.
 8. **Refresh** — re-downloads the ticked groups without losing edited names.
 9. **Export** — **M3U** or **JSON** with the whole list.
-10. **Language and theme** — ES / EN / FR / AR buttons and sun/moon in the header.
+10. **Language and theme** — ES / EN / FR / AR buttons; light or dark matches the system setting.
 
 ### Troubleshooting
 
@@ -268,7 +268,7 @@ catégories, noms modifiés et export M3U/JSON. Tout reste en local : rien ne qu
 - Renomme les chaînes et les catégories ; les noms modifiés survivent à **Actualiser**.
 - Recherche par nom / EPG / ID, filtre par catégorie et pagination de 100 en 100.
 - Exporte **M3U** (`tvg-id`, `tvg-logo`, `group-title`) et **JSON** groupé par type.
-- Interface en **espagnol, anglais, français et arabe** (RTL) avec **thème sombre / clair**.
+- Interface en **espagnol, anglais, français et arabe** (RTL) avec un **thème automatique, selon le mode clair ou sombre de Windows**.
 
 ### Captures
 
@@ -290,10 +290,10 @@ par glisser-déposer ; le M3U est exporté dans cet ordre.*
 
 | Programme d'installation | Architecture | Quand l'utiliser |
 | --- | --- | --- |
-| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | PC Windows 64 bits classique |
-| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
-| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | Déploiement géré ou `msiexec /i` |
-| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | Idem, sur appareils ARM |
+| [`…-1.0.3-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64-setup.exe) | x64 | PC Windows 64 bits classique |
+| [`…-1.0.3-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64-setup.exe) | ARM64 | Surface / appareils Snapdragon (Windows on ARM) |
+| [`…-1.0.3-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64.msi) | x64 | Déploiement géré ou `msiexec /i` |
+| [`…-1.0.3-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64.msi) | ARM64 | Idem, sur appareils ARM |
 
 - Installation **pour l'utilisateur courant** dans `%LOCALAPPDATA%\Programs\IPTV XTREME CODES
   EXTRACT`, sans droits d'administrateur, avec raccourcis dans le menu Démarrer et sur le bureau.
@@ -319,7 +319,7 @@ par glisser-déposer ; le M3U est exporté dans cet ordre.*
    **Actualiser**.
 8. **Actualiser** — retélécharge les groupes cochés sans perdre les noms modifiés.
 9. **Exporter** — **M3U** ou **JSON** avec la liste complète.
-10. **Langue et thème** — boutons ES / EN / FR / AR et soleil/lune dans l'en-tête.
+10. **Langue et thème** — boutons ES / EN / FR / AR ; le thème clair ou sombre suit celui du système.
 
 ### Dépannage
 
@@ -393,8 +393,8 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 - إعادة تسمية القنوات والفئات، وتبقى الأسماء المعدّلة بعد **تحديث**.
 - بحث بالاسم أو EPG أو المعرّف، وتصفية حسب الفئة، وتقسيم النتائج 100 لكل صفحة.
 - تصدير **M3U** (مع `tvg-id` و`tvg-logo` و`group-title`) و**JSON** مجمّعًا حسب النوع.
-- واجهة بـ**الإسبانية والإنجليزية والفرنسية والعربية** (من اليمين إلى اليسار) مع **وضع داكن
-  وفاتح**.
+- واجهة بـ**الإسبانية والإنجليزية والفرنسية والعربية** (من اليمين إلى اليسار) مع **وضع تلقائي
+  يتبع إعداد ويندوز الداكن أو الفاتح**.
 
 ### لقطات الشاشة
 
@@ -416,10 +416,10 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 
 | المثبِّت | المعمارية | متى تستخدمه |
 | --- | --- | --- |
-| [`…-1.0.2-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64-setup.exe) | x64 | حاسوب Windows عادي 64 بت |
-| [`…-1.0.2-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64-setup.exe) | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
-| [`…-1.0.2-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-x64.msi) | x64 | تثبيت مُدار أو عبر `msiexec /i` |
-| [`…-1.0.2-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.2-arm64.msi) | ARM64 | المثل على أجهزة ARM |
+| [`…-1.0.3-x64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64-setup.exe) | x64 | حاسوب Windows عادي 64 بت |
+| [`…-1.0.3-arm64-setup.exe`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64-setup.exe) | ARM64 | أجهزة Surface / Snapdragon (Windows on ARM) |
+| [`…-1.0.3-x64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-x64.msi) | x64 | تثبيت مُدار أو عبر `msiexec /i` |
+| [`…-1.0.3-arm64.msi`](https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/releases/latest/download/IPTV-XTREME-CODES-EXTRACT-1.0.3-arm64.msi) | ARM64 | المثل على أجهزة ARM |
 
 - التثبيت **للمستخدم الحالي فقط** في `%LOCALAPPDATA%\Programs\IPTV XTREME CODES EXTRACT` دون
   صلاحيات المدير، مع اختصارات في قائمة ابدأ وعلى سطح المكتب. يتضمن Node.js 24.22.3، فلا حاجة إلى
@@ -445,7 +445,7 @@ nécessaire pour resynchroniser et construire les URL de lecture — ne partagez
 7. **إعادة التسمية** — ✎ بجانب كل قناة أو **✎ الأسماء** للفئات، وتبقى بعد **تحديث**.
 8. **تحديث** — يعيد تنزيل المجموعات المعلَّمة دون فقدان الأسماء المعدّلة.
 9. **تصدير** — **M3U** أو **JSON** بالقائمة كاملة.
-10. **اللغة والوضع** — أزرار ES / EN / FR / AR وزر الشمس/القمر في الشريط العلوي.
+10. **اللغة والوضع** — أزرار ES / EN / FR / AR؛ والوضع (داكن أو فاتح) يتبع إعداد ويندوز.
 
 ### حل المشكلات
 

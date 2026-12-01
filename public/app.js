@@ -24,11 +24,6 @@ function applyLanguage() {
   for (const button of el.langButtons) {
     button.classList.toggle('active', button.dataset.lang === lang);
   }
-  if (el.themeBtn) {
-    const label = t('theme.toggle');
-    el.themeBtn.setAttribute('aria-label', label);
-    el.themeBtn.title = label;
-  }
 }
 
 async function setLanguage(next) {
@@ -73,18 +68,6 @@ function t(key, vars) {
 const locale = () => LOCALES[lang] || LOCALES.es;
 const kindLabel = (kind) => t(`kind.${kind}`);
 
-// Tema: el script de index.html ya puso data-theme antes del primer pintado.
-const THEME_KEY = 'iptv-theme';
-let theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-
-function setTheme(next) {
-  theme = next === 'light' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem(THEME_KEY, theme);
-  } catch {}
-}
-
 const state = {
   sources: [],
   activeId: null,
@@ -100,7 +83,6 @@ const state = {
 const el = {
   langSwitch: $('lang-switch'),
   langButtons: [...document.querySelectorAll('#lang-switch button[data-lang]')],
-  themeBtn: $('btn-theme'),
   form: $('conn-form'),
   name: $('f-name'),
   url: $('f-url'),
@@ -1166,7 +1148,6 @@ for (const kind of KIND_ORDER) {
 for (const button of el.langButtons) {
   button.addEventListener('click', () => setLanguage(button.dataset.lang));
 }
-el.themeBtn?.addEventListener('click', () => setTheme(theme === 'light' ? 'dark' : 'light'));
 
 applyLanguage();
 loadSources().catch((error) => toast(error.message));

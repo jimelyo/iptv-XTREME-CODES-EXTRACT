@@ -65,6 +65,27 @@ async function createWindow(url) {
     },
   });
 
+  // Electron no muestra menú contextual por su cuenta: sin esto, el botón
+  // derecho en los campos del portal (por ejemplo los de «Conectar portal»)
+  // no ofrece «Pegar». Se compone según lo que haya bajo el cursor.
+  mainWindow.webContents.on('context-menu', (_event, params) => {
+    const items = [];
+    if (params.isEditable) {
+      items.push(
+        { role: 'cut', label: 'Cortar', enabled: params.editFlags.canCut },
+        { role: 'copy', label: 'Copiar', enabled: params.editFlags.canCopy },
+        { role: 'paste', label: 'Pegar', enabled: params.editFlags.canPaste },
+        { type: 'separator' },
+        { role: 'selectAll', label: 'Seleccionar todo', enabled: params.editFlags.canSelectAll }
+      );
+    } else if (params.selectionText.trim()) {
+      items.push({ role: 'copy', label: 'Copiar' });
+    }
+    if (!items.length) return;
+    if (process.env.IPTV_DEBUG) console.log('[electron] menú', items.map((item) => item.label || item.type).join(', '));
+    Menu.buildFromTemplate(items).popup({ window: mainWindow });
+  });
+
   mainWindow.once('ready-to-show', () => mainWindow.show());
   mainWindow.on('closed', () => {
     mainWindow = null;

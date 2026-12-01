@@ -7,7 +7,6 @@ export const LOCALES = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', ar: 'ar-MA' };
 export const STRINGS = {
   es: {
     'lang.label': 'Idioma',
-    'theme.toggle': 'Cambiar entre tema oscuro y claro',
     tagline: 'Descarga y guarda el contenido de tu portal IPTV',
     'form.title': 'Conectar portal',
     'form.name': 'Nombre de la lista (opcional)',
@@ -117,7 +116,6 @@ export const STRINGS = {
   },
   en: {
     'lang.label': 'Language',
-    'theme.toggle': 'Switch between dark and light theme',
     tagline: 'Download and save the content of your IPTV portal',
     'form.title': 'Connect portal',
     'form.name': 'List name (optional)',
@@ -227,7 +225,6 @@ export const STRINGS = {
   },
   fr: {
     'lang.label': 'Langue',
-    'theme.toggle': 'Passer du thème sombre au thème clair',
     tagline: 'Téléchargez et enregistrez le contenu de votre portail IPTV',
     'form.title': 'Connexion au portail',
     'form.name': 'Nom de la liste (facultatif)',
@@ -338,7 +335,6 @@ export const STRINGS = {
   },
   ar: {
     'lang.label': 'اللغة',
-    'theme.toggle': 'التبديل بين الوضع الداكن والفاتح',
     tagline: 'نزّل واحفظ محتوى بوابة IPTV الخاصة بك',
     'form.title': 'الاتصال بالبوابة',
     'form.name': 'اسم القائمة (اختياري)',
