@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Genera los cuatro instaladores en build/out:
-#   IPTV-XTREME-CODES-EXTRACT-1.0.5-x64-setup.exe
-#   IPTV-XTREME-CODES-EXTRACT-1.0.5-arm64-setup.exe
-#   IPTV-XTREME-CODES-EXTRACT-1.0.5-x64.msi
-#   IPTV-XTREME-CODES-EXTRACT-1.0.5-arm64.msi
+#   IPTV-XTREME-CODES-EXTRACT-1.0.6-x64-setup.exe
+#   IPTV-XTREME-CODES-EXTRACT-1.0.6-arm64-setup.exe
+#   IPTV-XTREME-CODES-EXTRACT-1.0.6-x64.msi
+#   IPTV-XTREME-CODES-EXTRACT-1.0.6-arm64.msi
 #
 # Herramientas: Inno Setup 6 (ISCC) y WiX v5 (wix). Se pueden indicar con ISCC y WIX.
 set -euo pipefail
@@ -13,7 +13,7 @@ cd "$ROOT"
 
 ISCC="${ISCC:-/c/Users/Admin/AppData/Local/Programs/Inno Setup 6/ISCC.exe}"
 WIX="${WIX:-/c/Program Files/WiX Toolset v5.0/bin/wix.exe}"
-VERSION="1.0.5"
+VERSION="1.0.6"
 
 # WiX (MSBuild) espera rutas de Windows, no rutas /c/... de MSYS.
 winpath() { cygpath -w "$1"; }

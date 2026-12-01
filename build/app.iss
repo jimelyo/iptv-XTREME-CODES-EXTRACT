@@ -15,8 +15,8 @@
 [Setup]
 AppId={{8F1B7A62-2C4E-4E1B-9E0B-9A2C3D5E7F10}
 AppName=IPTV XTREME CODES EXTRACT
-AppVersion=1.0.5
-AppVerName=IPTV XTREME CODES EXTRACT 1.0.5
+AppVersion=1.0.6
+AppVerName=IPTV XTREME CODES EXTRACT 1.0.6
 AppPublisher=jimelyo
 AppPublisherURL=https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT
 AppSupportURL=https://github.com/jimelyo/iptv-XTREME-CODES-EXTRACT/issues
@@ -26,13 +26,13 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed={#AppArch}
 OutputDir={#RepoDir}
-OutputBaseFilename=IPTV-XTREME-CODES-EXTRACT-1.0.5-{#ArchTag}-setup
+OutputBaseFilename=IPTV-XTREME-CODES-EXTRACT-1.0.6-{#ArchTag}-setup
 SetupIconFile={#SourcePath}\work\icon.ico
 UninstallDisplayIcon={app}\node.exe
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-VersionInfoVersion=1.0.5.0
+VersionInfoVersion=1.0.6.0
 VersionInfoCompany=jimelyo
 VersionInfoDescription=Instalador de IPTV XTREME CODES EXTRACT
 
