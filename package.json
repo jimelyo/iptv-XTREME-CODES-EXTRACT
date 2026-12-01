@@ -1,7 +1,7 @@
 {
   "name": "lista-xtreme-codes",
   "productName": "IPTV XTREME CODES EXTRACT",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "author": "jimelyo",
   "description": "Guarda la lista de canales de un portal Xtreme Codes (IPTV Smarters Pro) en SQLite y la exporta a M3U/JSON.",

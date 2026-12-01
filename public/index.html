@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lista Xtreme Codes</title>
     <link rel="stylesheet" href="/styles.css" />
+    <script>
+      // Tema: automático al del sistema salvo que se elija con el botón.
+      try {
+        const saved = localStorage.getItem('iptv-theme');
+        const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : system;
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
   </head>
   <body>
     <header class="topbar">
@@ -14,11 +25,17 @@
           <path d="M8 21h8M12 17v4" />
         </svg>
         <div>
-          <h1>Lista Xtreme Codes</h1>
+          <div class="brand-title">
+            <h1>Lista Xtreme Codes</h1>
+            <span class="app-version" id="app-version" hidden></span>
+          </div>
           <p data-i18n="tagline">Descarga y guarda el contenido de tu portal IPTV</p>
         </div>
       </div>
       <div class="top-actions">
+        <button type="button" class="theme-btn" id="btn-theme" title="Tema">
+          <span id="theme-icon" aria-hidden="true">◐</span>
+        </button>
         <div class="lang-switch" id="lang-switch" role="group" aria-label="Idioma">
           <button type="button" data-lang="es" title="Español">ES</button>
           <button type="button" data-lang="en" title="English">EN</button>

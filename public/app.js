@@ -24,6 +24,34 @@ function applyLanguage() {
   for (const button of el.langButtons) {
     button.classList.toggle('active', button.dataset.lang === lang);
   }
+  applyTheme();
+}
+
+/* ---------- tema ---------- */
+
+const THEME_KEY = 'iptv-theme';
+const THEME_ORDER = ['auto', 'light', 'dark'];
+const THEME_ICON = { auto: '◐', light: '☀', dark: '🌙' };
+
+let themeMode = 'auto';
+try {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (THEME_ORDER.includes(saved)) themeMode = saved;
+} catch {}
+
+function resolvedTheme() {
+  if (themeMode !== 'auto') return themeMode;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = resolvedTheme();
+  if (!el.themeBtn) return;
+  const label = t(`theme.${themeMode}`);
+  el.themeBtn.title = label;
+  el.themeBtn.setAttribute('aria-label', label);
+  el.themeBtn.dataset.mode = themeMode;
+  el.themeIcon.textContent = THEME_ICON[themeMode];
 }
 
 async function setLanguage(next) {
@@ -81,6 +109,9 @@ const state = {
 };
 
 const el = {
+  themeBtn: $('btn-theme'),
+  themeIcon: $('theme-icon'),
+  version: $('app-version'),
   langSwitch: $('lang-switch'),
   langButtons: [...document.querySelectorAll('#lang-switch button[data-lang]')],
   form: $('conn-form'),
@@ -1149,5 +1180,29 @@ for (const button of el.langButtons) {
   button.addEventListener('click', () => setLanguage(button.dataset.lang));
 }
 
+el.themeBtn.addEventListener('click', () => {
+  themeMode = THEME_ORDER[(THEME_ORDER.indexOf(themeMode) + 1) % THEME_ORDER.length];
+  try {
+    if (themeMode === 'auto') localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, themeMode);
+  } catch {}
+  applyTheme();
+});
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (themeMode === 'auto') applyTheme();
+});
+
+async function loadVersion() {
+  try {
+    const data = await api('/api/version');
+    if (!data.version) return;
+    el.version.textContent = `v${data.version}`;
+    el.version.hidden = false;
+    el.version.title = `v${data.version}`;
+  } catch {}
+}
+
 applyLanguage();
+loadVersion();
 loadSources().catch((error) => toast(error.message));

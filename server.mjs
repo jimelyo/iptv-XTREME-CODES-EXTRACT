@@ -24,6 +24,15 @@ import * as store from './lib/store.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// La interfaz muestra la versión empaquetada en la esquina superior izquierda.
+const APP_VERSION = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8')).version || '';
+  } catch {
+    return '';
+  }
+})();
+
 function resolvePort() {
   const fromArg = process.argv.find((arg) => arg.startsWith('--port='));
   const raw = fromArg ? fromArg.split('=')[1] : process.env.IPTV_PORT;
@@ -239,6 +248,10 @@ function hasAnySuccess(results) {
 async function handleApi(req, res, url) {
   const { pathname } = url;
   const method = req.method || 'GET';
+
+  if (pathname === '/api/version' && method === 'GET') {
+    return sendJson(res, 200, { version: APP_VERSION });
+  }
 
   if (pathname === '/api/account' && method === 'POST') {
     const body = await readBody(req);

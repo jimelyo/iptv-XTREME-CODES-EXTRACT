@@ -49,56 +49,53 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Tema automático: el mismo que tenga el sistema (Windows en modo claro u
-   oscuro). No hay interruptor ni preferencia guardada: si el sistema cambia
-   con la app abierta, el navegador repinta solo. */
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #f4f7fb;
-    --bg-glow: #e4eefb;
-    --panel: #ffffff;
-    --panel-2: #f1f5fa;
-    --line: #d7e1ec;
-    --line-soft: #e6edf4;
-    --text: #132030;
-    --muted: #5a6b7f;
-    --accent: #0f6fd1;
-    --accent-soft: #e2eefb;
-    --accent-line: #b7d4f2;
-    --accent-strong: #e8f2ff;
-    --ok: #12885a;
-    --warn: #9a6408;
-    --danger: #c8372f;
-    --topbar-bg: rgba(255, 255, 255, 0.82);
-    --overlay: rgba(15, 26, 38, 0.38);
-    --shadow-lg: 0 24px 60px rgba(20, 40, 70, 0.18);
-    --shadow-sm: 0 10px 30px rgba(20, 40, 70, 0.14);
-    --focus-ring: rgba(15, 111, 209, 0.18);
-    --text-soft: #33465c;
-    --placeholder: #8a9aad;
-    --hover: #eef4fb;
-    --hover-soft: #edf3fa;
-    --row-hover: #f6f9fd;
-    --thumb: #eef2f7;
-    --renamed: #1257a0;
-    --veil: rgba(15, 30, 50, 0.02);
-    --tab-count: rgba(15, 30, 50, 0.06);
-    --btn-hover-bg: #e9f1fa;
-    --btn-hover-line: #c2d3e4;
-    --btn-primary-text: #ffffff;
-    --btn-primary-hover: #0d5fb4;
-    --danger-line: #f0c8c4;
-    --danger-line-strong: #e3a49e;
-    --danger-bg: #fdf0ef;
-    --err-text: #9e2b23;
-    --err-bg: #fdeceb;
-    --ok-line: #b6e2cd;
-    --ok-bg: #eaf8f1;
-    --warn-line: #ecd9ae;
-    --toast-bg: #ffffff;
-    --spinner-track: rgba(15, 111, 209, 0.25);
-  }
+/* Tema: oscuro por defecto. app.js escribe data-theme="light" o "dark" según
+   el botón de tema; sin preferencia guardada, sigue el tema del sistema. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --bg-glow: #e4eefb;
+  --panel: #ffffff;
+  --panel-2: #f1f5fa;
+  --line: #d7e1ec;
+  --line-soft: #e6edf4;
+  --text: #132030;
+  --muted: #5a6b7f;
+  --accent: #0f6fd1;
+  --accent-soft: #e2eefb;
+  --accent-line: #b7d4f2;
+  --accent-strong: #e8f2ff;
+  --ok: #12885a;
+  --warn: #9a6408;
+  --danger: #c8372f;
+  --topbar-bg: rgba(255, 255, 255, 0.82);
+  --overlay: rgba(15, 26, 38, 0.38);
+  --shadow-lg: 0 24px 60px rgba(20, 40, 70, 0.18);
+  --shadow-sm: 0 10px 30px rgba(20, 40, 70, 0.14);
+  --focus-ring: rgba(15, 111, 209, 0.18);
+  --text-soft: #33465c;
+  --placeholder: #8a9aad;
+  --hover: #eef4fb;
+  --hover-soft: #edf3fa;
+  --row-hover: #f6f9fd;
+  --thumb: #eef2f7;
+  --renamed: #1257a0;
+  --veil: rgba(15, 30, 50, 0.02);
+  --tab-count: rgba(15, 30, 50, 0.06);
+  --btn-hover-bg: #e9f1fa;
+  --btn-hover-line: #c2d3e4;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #0d5fb4;
+  --danger-line: #f0c8c4;
+  --danger-line-strong: #e3a49e;
+  --danger-bg: #fdf0ef;
+  --err-text: #9e2b23;
+  --err-bg: #fdeceb;
+  --ok-line: #b6e2cd;
+  --ok-bg: #eaf8f1;
+  --warn-line: #ecd9ae;
+  --toast-bg: #ffffff;
+  --spinner-track: rgba(15, 111, 209, 0.25);
 }
 
 * { box-sizing: border-box; }
@@ -133,8 +130,39 @@ p { margin: 0; }
 }
 
 .brand { display: flex; align-items: center; gap: 14px; }
+.brand-title { display: flex; align-items: center; gap: 8px; }
 .brand h1 { font-size: 18px; }
 .brand p { color: var(--muted); font-size: 13px; }
+
+.app-version {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 7px;
+  background: var(--panel);
+}
+.app-version[hidden] { display: none; }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.theme-btn:hover { color: var(--text); background: var(--panel-2); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .brand-icon {
   width: 36px;
