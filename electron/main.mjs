@@ -4,9 +4,11 @@
 // 127.0.0.1; la ventana carga esa URL, así que no hace falta abrir el navegador
 // ni dejar una ventana de consola detrás.
 import { app, BrowserWindow, Menu, dialog, shell } from 'electron';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkForUpdate, downloadUpdate } from '../lib/update.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.join(__dirname, '..');
@@ -44,6 +46,84 @@ function iconPath() {
 function showError(message) {
   const log = path.join(DATA_DIR, 'app-error.log');
   dialog.showErrorBox(`${TITLE} no pudo iniciarse`, `${message}\n\nDetalles en:\n${log}`);
+}
+
+/* ---------- actualización automática desde GitHub ---------- */
+
+const UPDATE_FIRST_CHECK = 6000; // deja cargar la interfaz antes de consultar
+const UPDATE_INTERVAL = 6 * 60 * 60 * 1000;
+let updateRunning = false;
+
+function logUpdate(...args) {
+  if (process.env.IPTV_DEBUG) console.log('[electron] actualización', ...args);
+}
+
+const ask = (options) =>
+  mainWindow ? dialog.showMessageBox(mainWindow, options) : dialog.showMessageBox(options);
+
+async function installUpdate() {
+  if (updateRunning) return;
+  updateRunning = true;
+  try {
+    const update = await checkForUpdate({ currentVersion: app.getVersion() });
+    if (!update) {
+      logUpdate('sin novedades, versión', app.getVersion());
+      return;
+    }
+    logUpdate('disponible', update.version);
+
+    const { response } = await ask({
+      type: 'info',
+      title: 'Actualización disponible',
+      message: `Hay una versión nueva: ${update.version}`,
+      detail:
+        `Tienes la ${app.getVersion()}. ¿Quieres descargarla e instalarla ahora? ` +
+        'La aplicación se cerrará y se volverá a abrir al terminar.',
+      buttons: ['Instalar ahora', 'Más tarde'],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true,
+    });
+    if (response !== 0) {
+      logUpdate('aplazada por el usuario');
+      return;
+    }
+
+    mainWindow?.setProgressBar(2, { mode: 'indeterminate' });
+    const file = await downloadUpdate(update, path.join(app.getPath('temp'), 'iptv-update'), (fraction) => {
+      mainWindow?.setProgressBar(fraction);
+    });
+    mainWindow?.setProgressBar(-1);
+    logUpdate('descargada', file);
+
+    await ask({
+      type: 'info',
+      title: 'Instalando la actualización',
+      message: `Se va a instalar la versión ${update.version}.`,
+      detail: 'La aplicación se cerrará ahora. Sigue el instalador para terminar.',
+      buttons: ['Continuar'],
+      defaultId: 0,
+      noLink: true,
+    });
+
+    const child = spawn(file, [], { detached: true, stdio: 'ignore' });
+    child.unref();
+    app.quit();
+  } catch (error) {
+    // La comprobación automática nunca interrumpe al usuario: solo se registra.
+    mainWindow?.setProgressBar(-1);
+    logUpdate('error', error.message);
+    logError(`Actualización: ${error.message}`);
+  } finally {
+    updateRunning = false;
+  }
+}
+
+function scheduleUpdateChecks() {
+  if (!app.isPackaged || process.env.IPTV_NO_UPDATE_CHECK === '1') return;
+  setTimeout(installUpdate, UPDATE_FIRST_CHECK);
+  const timer = setInterval(installUpdate, UPDATE_INTERVAL);
+  timer.unref?.();
 }
 
 async function createWindow(url) {
@@ -137,6 +217,7 @@ if (!app.requestSingleInstanceLock()) {
       backend = await startServer({ quiet: true, adopt: false });
       await createWindow(backend.url);
       if (process.env.IPTV_DEBUG) console.log('[electron] escuchando en', backend.url);
+      scheduleUpdateChecks();
     } catch (error) {
       logError(error);
       showError(error.message || 'Error inesperado.');

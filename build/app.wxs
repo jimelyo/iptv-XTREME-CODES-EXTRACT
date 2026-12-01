@@ -5,7 +5,7 @@
   <Package
     Name="IPTV XTREME CODES EXTRACT"
     Manufacturer="jimelyo"
-    Version="1.0.4"
+    Version="1.0.5"
     UpgradeCode="8f1b7a62-2c4e-4e1b-9e0b-9a2c3d5e7f11"
     Scope="perUser"
     Compressed="yes"
